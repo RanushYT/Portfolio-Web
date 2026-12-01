@@ -58,7 +58,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               {project.title}
             </h3>
             <p className="text-sm text-gray-500 mt-0.5">
-              University of Peradeniya • Engineering Showcase
+              {project.subtitle || 'University of Peradeniya • Engineering Showcase'}
             </p>
           </div>
         </div>
