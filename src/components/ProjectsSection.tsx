@@ -4,6 +4,7 @@ import SocialProofModal from './SocialProofModal';
 
 interface ProjectsSectionProps {
   onOpenProjectModal: (project: ProjectItem) => void;
+  onOpenLyrixPage: () => void;
 }
 
 const LINE_FOLLOWER_PROJECT: ProjectItem = {
@@ -79,6 +80,7 @@ const LYRIX_PROJECT: ProjectItem = {
     team: 'Desktop Application',
     focus: 'Music & Real-Time Lyrics',
   },
+  imageUrl: '/assets/lyrix/youtube-music.jpg',
   linkText: 'View Project Details',
   details: {
     fullDescription:
@@ -102,13 +104,16 @@ const LYRIX_PROJECT: ProjectItem = {
   },
 };
 
-export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionProps) {
+export default function ProjectsSection({
+  onOpenProjectModal,
+  onOpenLyrixPage,
+}: ProjectsSectionProps) {
   // Interactive Expense Tracker Preview State for WhatsApp Card
   const [expenses, setExpenses] = useState<Array<{ name: string; cost: number; cat: string }>>([
     { name: 'Lunch @ Starbucks', cost: 6.5, cat: 'Food & Dining' },
   ]);
   const [selectedQuickItem, setSelectedQuickItem] = useState<string | null>(null);
-  const [lyrixMode, setLyrixMode] = useState<'karaoke' | 'floating' | 'fullscreen' | 'ytmusic'>('karaoke');
+  const [lyrixMode, setLyrixMode] = useState<'karaoke' | 'ytmusic' | 'fullscreen'>('karaoke');
   const [isSocialProofOpen, setIsSocialProofOpen] = useState(false);
 
   const handleQuickAdd = (name: string, cost: number, cat: string) => {
@@ -610,155 +615,80 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
           {/* LYRIX Spotlight Card */}
           <article data-project-card className="bg-white rounded-3xl border border-gray-200/90 shadow-xs hover:shadow-xl transition-all duration-300 p-6 sm:p-9 group relative overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Left: Interactive LYRIX Desktop Player & Lyrics Studio Mockup */}
+              {/* Left: Interactive LYRIX Screenshot Showcase */}
               <div className="lg:col-span-5 flex items-center justify-center">
-                <div className="w-full max-w-sm rounded-3xl overflow-hidden">
+                <div className="w-full max-w-md rounded-3xl overflow-hidden">
                   <div
                     data-project-media
-                    className="w-full bg-violet-50/60 p-4 rounded-3xl border border-violet-100/90 shadow-inner relative flex flex-col gap-3 items-center group-hover:scale-105 transition-transform duration-500 ease-out will-change-transform"
+                    className="w-full bg-violet-50/60 p-3.5 sm:p-4 rounded-3xl border border-violet-100/90 shadow-inner relative flex flex-col gap-3 items-center group-hover:scale-[1.02] transition-transform duration-500 ease-out will-change-transform"
                   >
-                    {/* Desktop App Window */}
-                    <div className="w-full bg-slate-950 text-white rounded-2xl border border-slate-800 shadow-lg overflow-hidden flex flex-col text-left">
-                      {/* Window Title Bar */}
-                      <div className="px-3 py-2 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-                          <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                          <span className="ml-2 text-[10px] font-bold tracking-widest text-violet-300 uppercase">
-                            LYRIX Studio
-                          </span>
-                        </div>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-400/30 font-medium">
-                          {lyrixMode === 'ytmusic' ? 'YT Music Sync' : 'Live Sync'}
-                        </span>
-                      </div>
-
-                      {/* Lyrics Stage */}
-                      <div
-                        className={`p-4 space-y-2.5 transition-all duration-300 ${
-                          lyrixMode === 'fullscreen'
-                            ? 'bg-gradient-to-br from-violet-950 via-slate-950 to-fuchsia-950 py-5'
-                            : lyrixMode === 'floating'
-                            ? 'bg-slate-900/80 py-3'
-                            : 'bg-gradient-to-b from-slate-900 to-slate-950 py-4'
-                        }`}
-                      >
-                        {lyrixMode === 'floating' ? (
-                          <div className="bg-slate-950/90 border border-violet-500/40 rounded-xl px-3 py-2.5 shadow-md backdrop-blur-xs">
-                            <div className="flex items-center justify-between text-[9px] text-violet-300 uppercase tracking-wider mb-1">
-                              <span>Floating Overlay</span>
-                              <span>Always on Top</span>
-                            </div>
-                            <p className="text-xs font-semibold text-white leading-snug">
-                              “Feel the <span className="text-violet-400">rhythm</span> in every single word...”
-                            </p>
-                          </div>
-                        ) : (
-                          <div className={`space-y-1.5 ${lyrixMode === 'fullscreen' ? 'text-center' : ''}`}>
-                            <p className="text-[11px] text-slate-500 leading-snug">
-                              Lights fade low as the chorus begins
-                            </p>
-                            <p className="text-sm font-bold leading-snug text-white">
-                              {lyrixMode === 'karaoke' ? (
-                                <>
-                                  <span className="text-violet-400">Every</span>{' '}
-                                  <span className="text-fuchsia-400 underline decoration-fuchsia-400/60 underline-offset-2">
-                                    lyric
-                                  </span>{' '}
-                                  <span className="text-white">lights up in real time</span>
-                                </>
-                              ) : (
-                                'Every lyric lights up in real time'
-                              )}
-                            </p>
-                            <p className="text-[11px] text-slate-400 leading-snug">
-                              Synced seamlessly with your music
-                            </p>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Mini Playback Bar */}
-                      <div className="px-3 py-2.5 bg-slate-900/95 border-t border-slate-800/90 space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shrink-0 text-xs">
-                              ♪
-                            </div>
-                            <div className="min-w-0">
-                              <p className="text-[11px] font-semibold text-white truncate">
-                                Midnight Echoes
-                              </p>
-                              <p className="text-[10px] text-slate-400 truncate">
-                                {lyrixMode === 'ytmusic' ? 'YouTube Music • Auto-Detected' : 'YouTube Playback • 1:42 / 3:28'}
-                              </p>
-                            </div>
-                          </div>
-                          <div className="flex items-end gap-0.5 h-3.5 shrink-0">
-                            <span className="w-1 h-2 bg-violet-400 rounded-xs"></span>
-                            <span className="w-1 h-3.5 bg-fuchsia-400 rounded-xs"></span>
-                            <span className="w-1 h-2.5 bg-violet-300 rounded-xs"></span>
-                          </div>
-                        </div>
-                        <div className="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
-                          <div className="w-1/2 h-full bg-gradient-to-r from-violet-500 to-fuchsia-500 rounded-full"></div>
-                        </div>
-                      </div>
+                    {/* Screenshot Frame */}
+                    <div className="w-full rounded-2xl overflow-hidden border border-slate-800/80 shadow-lg bg-slate-950 relative aspect-video">
+                      <img
+                        src={
+                          lyrixMode === 'karaoke'
+                            ? '/assets/lyrix/karaoke-sync.jpg'
+                            : lyrixMode === 'ytmusic'
+                            ? '/assets/lyrix/youtube-music.jpg'
+                            : '/assets/lyrix/fullscreen-view.jpg'
+                        }
+                        alt={
+                          lyrixMode === 'karaoke'
+                            ? 'LYRIX Karaoke Sync word-highlighted lyrics view'
+                            : lyrixMode === 'ytmusic'
+                            ? 'LYRIX Studio Player with YouTube Music integration'
+                            : 'LYRIX Full-Screen View live lyric impact mode'
+                        }
+                        className="w-full h-full object-cover transition-all duration-300"
+                      />
+                      <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-xs text-white text-[10px] font-semibold border border-white/15">
+                        {lyrixMode === 'karaoke'
+                          ? 'Karaoke Sync'
+                          : lyrixMode === 'ytmusic'
+                          ? 'YouTube Music'
+                          : 'Full-Screen View'}
+                      </span>
                     </div>
 
                     {/* Interactive Mode Switcher Buttons */}
-                    <div className="w-full grid grid-cols-2 gap-2">
+                    <div className="w-full grid grid-cols-3 gap-2">
                       <button
                         type="button"
                         onClick={() => setLyrixMode('karaoke')}
-                        className={`px-2.5 py-1.5 bg-white rounded-xl shadow-xs border text-left flex items-center gap-1.5 text-xs font-medium transition-all cursor-pointer ${
+                        className={`px-2.5 py-2 bg-white rounded-xl shadow-xs border text-center flex items-center justify-center gap-1.5 text-xs font-medium transition-all cursor-pointer ${
                           lyrixMode === 'karaoke'
-                            ? 'border-violet-500 bg-violet-50/70 scale-102'
-                            : 'border-gray-200/80 hover:border-violet-400'
+                            ? 'border-violet-500 bg-violet-50/80 text-violet-950 shadow-sm'
+                            : 'border-gray-200/80 text-gray-700 hover:border-violet-400'
                         }`}
                       >
-                        <span className="text-violet-500 text-sm">🎤</span>
+                        <span className="text-sm">🎤</span>
                         <span className="truncate text-[11px]">Karaoke Sync</span>
                       </button>
 
                       <button
                         type="button"
-                        onClick={() => setLyrixMode('floating')}
-                        className={`px-2.5 py-1.5 bg-white rounded-xl shadow-xs border text-left flex items-center gap-1.5 text-xs font-medium transition-all cursor-pointer ${
-                          lyrixMode === 'floating'
-                            ? 'border-fuchsia-500 bg-fuchsia-50/70 scale-102'
-                            : 'border-gray-200/80 hover:border-fuchsia-400'
+                        onClick={() => setLyrixMode('ytmusic')}
+                        className={`px-2.5 py-2 bg-white rounded-xl shadow-xs border text-center flex items-center justify-center gap-1.5 text-xs font-medium transition-all cursor-pointer ${
+                          lyrixMode === 'ytmusic'
+                            ? 'border-rose-500 bg-rose-50/80 text-rose-950 shadow-sm'
+                            : 'border-gray-200/80 text-gray-700 hover:border-rose-400'
                         }`}
                       >
-                        <span className="text-fuchsia-500 text-sm">🪟</span>
-                        <span className="truncate text-[11px]">Floating Overlay</span>
+                        <span className="text-sm">▶️</span>
+                        <span className="truncate text-[11px]">YouTube Music</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => setLyrixMode('fullscreen')}
-                        className={`px-2.5 py-1.5 bg-white rounded-xl shadow-xs border text-left flex items-center gap-1.5 text-xs font-medium transition-all cursor-pointer ${
+                        className={`px-2.5 py-2 bg-white rounded-xl shadow-xs border text-center flex items-center justify-center gap-1.5 text-xs font-medium transition-all cursor-pointer ${
                           lyrixMode === 'fullscreen'
-                            ? 'border-indigo-500 bg-indigo-50/70 scale-102'
-                            : 'border-gray-200/80 hover:border-indigo-400'
+                            ? 'border-indigo-500 bg-indigo-50/80 text-indigo-950 shadow-sm'
+                            : 'border-gray-200/80 text-gray-700 hover:border-indigo-400'
                         }`}
                       >
-                        <span className="text-indigo-500 text-sm">✨</span>
-                        <span className="truncate text-[11px]">Full-Screen Mode</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setLyrixMode('ytmusic')}
-                        className={`px-2.5 py-1.5 bg-white rounded-xl shadow-xs border text-left flex items-center gap-1.5 text-xs font-medium transition-all cursor-pointer ${
-                          lyrixMode === 'ytmusic'
-                            ? 'border-rose-500 bg-rose-50/70 scale-102'
-                            : 'border-gray-200/80 hover:border-rose-400'
-                        }`}
-                      >
-                        <span className="text-rose-500 text-sm">▶️</span>
-                        <span className="truncate text-[11px]">YouTube Music</span>
+                        <span className="text-sm">✨</span>
+                        <span className="truncate text-[11px]">Full-Screen</span>
                       </button>
                     </div>
                   </div>
@@ -814,7 +744,7 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
                 <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <button
                     type="button"
-                    onClick={() => onOpenProjectModal(LYRIX_PROJECT)}
+                    onClick={onOpenLyrixPage}
                     className="inline-flex items-center justify-center gap-2 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 group/btn w-fit cursor-pointer"
                   >
                     <span>Explore LYRIX</span>

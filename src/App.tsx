@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import GuitarStringCanvas from './components/GuitarStringCanvas';
 import CursorFollower from './components/CursorFollower';
 import Navigation from './components/Navigation';
@@ -13,6 +13,7 @@ import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import ContactModal from './components/ContactModal';
 import PageIntro from './components/PageIntro';
+import LyrixProjectPage from './components/LyrixProjectPage';
 import { usePortfolioMotion } from './hooks/usePortfolioMotion';
 import type { ProjectItem } from './types';
 
@@ -20,7 +21,37 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [introDone, setIntroDone] = useState(false);
+  const [currentPage, setCurrentPage] = useState<'home' | 'lyrix'>(() =>
+    window.location.hash === '#/lyrix' ? 'lyrix' : 'home',
+  );
   const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      if (window.location.hash === '#/lyrix') {
+        setCurrentPage('lyrix');
+        window.scrollTo(0, 0);
+      } else {
+        setCurrentPage('home');
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const handleOpenLyrixPage = useCallback(() => {
+    window.location.hash = '#/lyrix';
+    setCurrentPage('lyrix');
+    window.scrollTo(0, 0);
+  }, []);
+
+  const handleBackToPortfolio = useCallback(() => {
+    window.history.pushState(null, '', window.location.pathname);
+    setCurrentPage('home');
+    setTimeout(() => {
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'auto' });
+    }, 0);
+  }, []);
 
   const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
@@ -28,13 +59,26 @@ export default function App() {
 
   usePortfolioMotion({ rootRef, introDone });
 
+  if (currentPage === 'lyrix') {
+    return (
+      <div
+        ref={rootRef}
+        className="relative min-h-screen font-sans text-gray-800 antialiased selection:bg-yellow-200 selection:text-black"
+      >
+        <GuitarStringCanvas />
+        <CursorFollower />
+        <LyrixProjectPage onBack={handleBackToPortfolio} />
+      </div>
+    );
+  }
+
   return (
     <div
       ref={rootRef}
       className="relative min-h-screen font-sans text-gray-800 antialiased selection:bg-yellow-200 selection:text-black"
     >
       {/* Short page-load intro with percentage counter */}
-      <PageIntro onComplete={handleIntroComplete} />
+      {!introDone && <PageIntro onComplete={handleIntroComplete} />}
 
       {/* 1. Liquid Interactive Grid Canvas (Guitar String Harmonics) */}
       <GuitarStringCanvas />
@@ -53,7 +97,10 @@ export default function App() {
           <RibbonSection />
           <AboutSection />
           <WhatIDoSection />
-          <ProjectsSection onOpenProjectModal={(project) => setSelectedProject(project)} />
+          <ProjectsSection
+            onOpenProjectModal={(project) => setSelectedProject(project)}
+            onOpenLyrixPage={handleOpenLyrixPage}
+          />
           <SkillsSection />
           <ContactSection onOpenMessageModal={() => setIsContactModalOpen(true)} />
         </main>
