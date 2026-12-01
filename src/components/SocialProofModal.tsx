@@ -37,6 +37,7 @@ export default function SocialProofModal({ isOpen, onClose }: SocialProofModalPr
       onClick={onClose}
     >
       <div
+        data-lenis-prevent
         className="bg-zinc-950 text-gray-100 rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto border border-zinc-800 shadow-2xl p-5 sm:p-8 relative space-y-6"
         onClick={(e) => e.stopPropagation()}
       >

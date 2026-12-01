@@ -2,18 +2,22 @@ export default function WhatIDoSection() {
   return (
     <section
       id="works"
-      className="pt-8 border-b border-gray-200/70 relative pb-12 scroll-mt-24"
+      className="relative z-20 pt-8 border-b border-gray-200/70 pb-12 scroll-mt-24"
     >
       {/* Section Title, Pill Badge & Hand-drawn Doodle Notes */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-4 relative">
         <div className="flex items-center flex-wrap gap-3">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
-            <span className="marker-highlight cursor-default">What I Do</span>
+            <span data-heading-mask className="inline-block overflow-hidden align-bottom py-1 -my-1 px-1.5 -mx-1.5">
+              <span data-heading-inner className="inline-block">
+                <span className="marker-highlight cursor-default">What I Do</span>
+              </span>
+            </span>
           </h2>
         </div>
 
         {/* Middle Card Doodle Arrow Note (Center Focus) */}
-        <div className="hidden lg:flex items-center gap-2 absolute left-[45%] top-1 -translate-y-2 font-handwriting text-xl sm:text-2xl text-indigo-700 select-none doodle-wobble cursor-default -rotate-3">
+        <div data-reveal-fade className="hidden lg:flex items-center gap-2 absolute left-[45%] top-1 -translate-y-2 font-handwriting text-xl sm:text-2xl text-indigo-700 select-none doodle-wobble cursor-default -rotate-3">
           <span>My Core Focus</span>
           <svg
             className="w-6 h-6 text-indigo-600 rotate-45 transform translate-y-1"
@@ -27,7 +31,7 @@ export default function WhatIDoSection() {
         </div>
 
         {/* Top Right Handwritten Doodle: Ideas Skills Impact with Upward Arrow & Rays */}
-        <div className="hidden md:flex items-center gap-3 font-handwriting text-2xl text-gray-700 select-none doodle-wobble cursor-default ml-auto">
+        <div data-reveal-fade className="hidden md:flex items-center gap-3 font-handwriting text-2xl text-gray-700 select-none doodle-wobble cursor-default ml-auto">
           <span className="leading-none text-right">
             Ideas<br />Skills<br />Impact
           </span>
@@ -49,9 +53,9 @@ export default function WhatIDoSection() {
       </div>
 
       {/* 3 Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+      <div data-works-cards className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
         {/* Card 1: AI Solutions & Automation */}
-        <article className="bg-white p-7 sm:p-8 rounded-3xl border border-indigo-100 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group relative">
+        <article data-works-card className="bg-white p-7 sm:p-8 rounded-3xl border border-indigo-100 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group relative">
           <div>
             {/* Top Row: Icon + Slanted Doodle Note */}
             <div className="flex items-start justify-between gap-2 mb-2">
@@ -92,7 +96,7 @@ export default function WhatIDoSection() {
         </article>
 
         {/* Card 2: Full-Stack & Systems (Core Focus Highlight) */}
-        <article className="bg-white p-7 sm:p-8 rounded-3xl border-2 border-indigo-200/80 shadow-md shadow-indigo-500/5 hover:shadow-xl hover:-translate-y-1.5 hover:border-indigo-300 transition-all duration-300 flex flex-col justify-between group relative">
+        <article data-works-card className="bg-white p-7 sm:p-8 rounded-3xl border-2 border-indigo-200/80 shadow-md shadow-indigo-500/5 hover:shadow-xl hover:-translate-y-1.5 hover:border-indigo-300 transition-all duration-300 flex flex-col justify-between group relative">
           <div>
             {/* Top Row: Icon + Slanted Doodle Note */}
             <div className="flex items-start justify-between gap-2 mb-2">
@@ -128,7 +132,7 @@ export default function WhatIDoSection() {
         </article>
 
         {/* Card 3: Content Creation & Growth */}
-        <article className="bg-white p-7 sm:p-8 rounded-3xl border border-pink-100 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group relative">
+        <article data-works-card className="bg-white p-7 sm:p-8 rounded-3xl border border-pink-100 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group relative">
           <div>
             {/* Top Row: Icon + Slanted Doodle Note */}
             <div className="flex items-start justify-between gap-2 mb-2">

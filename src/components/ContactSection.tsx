@@ -87,10 +87,14 @@ export default function ContactSection({ onOpenMessageModal }: ContactSectionPro
           {/* Main Title with highlighter accent under Connect */}
           <div className="relative">
             <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-950 tracking-tight relative inline-block">
-              Let's
-              <span className="relative inline-block ml-2">
-                Connect
-                <span className="absolute bottom-1 left-0 w-full h-3.5 bg-yellow-200/90 -z-10 rounded-xs -rotate-1"></span>
+              <span data-heading-mask className="inline-block overflow-hidden align-bottom py-1.5 -my-1.5 px-1 -mx-1">
+                <span data-heading-inner className="inline-block">
+                  Let's
+                  <span className="relative inline-block ml-2">
+                    Connect
+                    <span className="absolute bottom-1 left-0 w-full h-3.5 bg-yellow-200/90 -z-10 rounded-xs -rotate-1"></span>
+                  </span>
+                </span>
               </span>
             </h2>
             <span className="absolute -top-2 left-64 text-purple-400 font-bold text-lg select-none hidden sm:inline-block rotate-12">
@@ -99,7 +103,7 @@ export default function ContactSection({ onOpenMessageModal }: ContactSectionPro
           </div>
 
           {/* Description Text */}
-          <div className="space-y-4 text-gray-600 text-base leading-relaxed">
+          <div data-reveal-fade className="space-y-4 text-gray-600 text-base leading-relaxed">
             <p>
               I'm always open to discussing new opportunities, collaborating on interesting projects, or just having a chat about technology, design, or football!
             </p>
@@ -133,10 +137,11 @@ export default function ContactSection({ onOpenMessageModal }: ContactSectionPro
         {/* Right Side: 2-Column Contact Cards, Send Button & Doodles */}
         <div className="lg:col-span-7 space-y-6 relative pt-4 lg:pt-0">
           {/* 2-Column Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
+          <div data-contact-cards className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
             {CONTACT_CHANNELS.map((channel) => (
               <div
                 key={channel.id}
+                data-contact-card
                 className={`relative flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/80 shadow-xs transition-all duration-300 group ${channel.borderHover} hover:shadow-md hover:-translate-y-0.5`}
               >
                 <a

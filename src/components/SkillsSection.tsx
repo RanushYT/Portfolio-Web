@@ -20,13 +20,17 @@ export default function SkillsSection() {
           {/* Main Title with warm yellow highlighter underline effect */}
           <div className="relative inline-block">
             <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-950 tracking-tight relative z-10">
-              Skills
+              <span data-heading-mask className="inline-block overflow-hidden align-bottom py-1 -my-1 px-1 -mx-1">
+                <span data-heading-inner className="inline-block relative">
+                  <span className="relative z-10">Skills</span>
+                  <span className="absolute bottom-1 left-0 w-full h-4 bg-amber-200/80 -z-0 rounded-xs -rotate-1 transform"></span>
+                </span>
+              </span>
             </h2>
-            <span className="absolute bottom-1 left-0 w-full h-4 bg-amber-200/80 -z-0 rounded-xs -rotate-1 transform"></span>
           </div>
 
           {/* Subtitle description */}
-          <p className="text-gray-600 text-sm sm:text-base leading-relaxed pt-1">
+          <p data-reveal-fade className="text-gray-600 text-sm sm:text-base leading-relaxed pt-1">
             A mix of technical skills, creative tools, and human strengths that help me build, learn, and create meaningful things.
           </p>
         </div>
@@ -64,9 +68,9 @@ export default function SkillsSection() {
       </div>
 
       {/* 3 Distinct Skills Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+      <div data-skills-cards className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
         {/* CARD 1: Vibe Coding & Logic */}
-        <article className="bg-white p-6 sm:p-7 rounded-3xl border border-indigo-100 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group relative overflow-visible">
+        <article data-skills-card className="bg-white p-6 sm:p-7 rounded-3xl border border-indigo-100 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group relative overflow-visible">
           <div>
             {/* Header Row: Icon + Title + Doodle in corner */}
             <div className="flex items-start justify-between gap-3 mb-6">
@@ -123,7 +127,7 @@ export default function SkillsSection() {
         </article>
 
         {/* CARD 2: Tools & Technologies */}
-        <article className="bg-white p-6 sm:p-7 rounded-3xl border-2 border-amber-200/70 shadow-xs hover:shadow-xl hover:-translate-y-1.5 hover:border-amber-300 transition-all duration-300 flex flex-col justify-between group relative overflow-visible">
+        <article data-skills-card className="bg-white p-6 sm:p-7 rounded-3xl border-2 border-amber-200/70 shadow-xs hover:shadow-xl hover:-translate-y-1.5 hover:border-amber-300 transition-all duration-300 flex flex-col justify-between group relative overflow-visible">
           <div>
             {/* Header Row: Icon + Title + Doodle in corner */}
             <div className="flex items-start justify-between gap-3 mb-6">
@@ -188,7 +192,7 @@ export default function SkillsSection() {
         </article>
 
         {/* CARD 3: Interests & Strengths */}
-        <article className="bg-white p-6 sm:p-7 rounded-3xl border border-purple-200/70 shadow-xs hover:shadow-xl hover:-translate-y-1.5 hover:border-purple-300 transition-all duration-300 flex flex-col justify-between group relative overflow-visible">
+        <article data-skills-card className="bg-white p-6 sm:p-7 rounded-3xl border border-purple-200/70 shadow-xs hover:shadow-xl hover:-translate-y-1.5 hover:border-purple-300 transition-all duration-300 flex flex-col justify-between group relative overflow-visible">
           <div>
             {/* Header Row: Icon + Title + Doodle in corner */}
             <div className="flex items-start justify-between gap-3 mb-6">

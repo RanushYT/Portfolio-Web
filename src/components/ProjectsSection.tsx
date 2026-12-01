@@ -100,11 +100,15 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
           <div>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-950 tracking-tight relative inline-block">
-              Featured Projects
-              {/* Playful yellow highlighter brush stroke underline */}
-              <span className="absolute -bottom-1 left-0 w-full h-4 bg-amber-200/80 -z-10 rounded-xs -rotate-1"></span>
+              <span data-heading-mask className="inline-block overflow-hidden align-bottom py-1.5 -my-1.5 px-1 -mx-1">
+                <span data-heading-inner className="inline-block relative">
+                  Featured Projects
+                  {/* Playful yellow highlighter brush stroke underline */}
+                  <span className="absolute -bottom-1 left-0 w-full h-4 bg-amber-200/80 -z-10 rounded-xs -rotate-1"></span>
+                </span>
+              </span>
             </h2>
-            <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-2xl mt-3">
+            <p data-reveal-fade className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-2xl mt-3">
               A collection of things I've built, from academic engineering projects to AI experiments and viral content. Different ideas, same goal — solve real problems and create impact.
             </p>
           </div>
@@ -154,16 +158,20 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
                 <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
               </svg>
             </div>
-            <h3 className="text-2xl font-bold text-gray-950">University Projects</h3>
+            <h3 className="text-2xl font-bold text-gray-950">
+              <span data-heading-mask className="inline-block overflow-hidden align-bottom py-0.5 -my-0.5">
+                <span data-heading-inner className="inline-block">University Projects</span>
+              </span>
+            </h3>
             <span className="px-3 py-0.5 rounded-full bg-purple-100 text-purple-700 text-xs font-semibold">
               Academic
             </span>
           </div>
 
           {/* 2 Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div data-project-group className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Project 1: Line Following Robot */}
-            <article className="bg-white rounded-3xl border border-gray-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between group relative overflow-hidden">
+            <article data-project-card className="bg-white rounded-3xl border border-gray-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between group relative overflow-hidden">
               <div>
                 {/* Top Meta Row */}
                 <div className="flex items-center justify-between mb-5">
@@ -195,7 +203,7 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
                 {/* Content & Graphic Section */}
                 <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
                   <div className="space-y-3 flex-1">
-                    <h4 className="text-2xl font-bold text-gray-950 group-hover:text-purple-700 transition-colors">
+                    <h4 className="text-2xl font-bold text-gray-950 group-hover:text-purple-700 transition-all duration-300 ease-out group-hover:translate-x-1.5">
                       Line Following Robot
                     </h4>
                     <p className="text-gray-600 text-sm leading-relaxed">
@@ -222,8 +230,9 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
                   <div className="relative w-36 h-36 shrink-0 flex flex-col items-center justify-center self-center sm:self-auto">
                     <div className="w-28 h-28 rounded-2xl overflow-hidden relative shadow-xs border border-purple-200/80 bg-gray-50 flex items-center justify-center">
                       <img
+                        data-project-media
                         alt="Line Following Robot prototype"
-                        className="w-full h-full object-cover rounded-2xl shadow-xs border border-gray-200/80 hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover rounded-2xl shadow-xs border border-gray-200/80 group-hover:scale-105 transition-transform duration-500 ease-out will-change-transform"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiMWxzstpOCd-uGM9koB6PgCK57UKqQ04NFZj7HR6M8LvMyYmXtii9NA4mfFDKv8FZjJsiPBrvGa5b1F8jIS9n2nxa1nIM1PYR4nzeRyYooKdMl_txryJ8n3u7dvYPjkvbPSydY82wcSpaUjcuSapoS0ZNPtKgRx3-Dl3p0El9P624vztM_O-k3rilL1oO_dYt5xXYeJT_ZNXImd8IAOefla8KwshiaK966SSAwfPurmrAq26v18ZLfE_o3CGVajFdmT0Er5_ZzW2hUA"
                       />
                     </div>
@@ -255,7 +264,7 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
             </article>
 
             {/* Project 2: Smart Classroom System */}
-            <article className="bg-white rounded-3xl border border-gray-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between group relative overflow-hidden">
+            <article data-project-card className="bg-white rounded-3xl border border-gray-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between group relative overflow-hidden">
               <div>
                 {/* Top Meta Row */}
                 <div className="flex items-center justify-between mb-5">
@@ -280,7 +289,7 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
                 {/* Content & Graphic Section */}
                 <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
                   <div className="space-y-3 flex-1">
-                    <h4 className="text-2xl font-bold text-gray-950 group-hover:text-emerald-700 transition-colors">
+                    <h4 className="text-2xl font-bold text-gray-950 group-hover:text-emerald-700 transition-all duration-300 ease-out group-hover:translate-x-1.5">
                       Smart Classroom System
                     </h4>
                     <p className="text-gray-600 text-sm leading-relaxed">
@@ -310,8 +319,9 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
                   <div className="relative w-36 h-36 shrink-0 flex flex-col items-center justify-center self-center sm:self-auto">
                     <div className="w-28 h-28 rounded-2xl overflow-hidden relative shadow-xs border border-purple-200/80 bg-gray-50 flex items-center justify-center">
                       <img
+                        data-project-media
                         alt="Smart Classroom System hardware"
-                        className="w-full h-full object-cover rounded-2xl shadow-xs border border-gray-200/80 hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover rounded-2xl shadow-xs border border-gray-200/80 group-hover:scale-105 transition-transform duration-500 ease-out will-change-transform"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3W1l_g6H7bmY8yiXSny6oUSGNlWwgNGjZVPt3wGqnNjCnTd--2opQqBnwgRE24KIbOtWjWVHGR-o8WHczuU_7SHh5Huhm5Sd6jCmXxyPrWeQeGG_77dJbKqw8Ubq1E2MR4A5_d2pys0CgVvqB517OR1739RiocCcjbtNJFQ3zPfkcSSwbElrSzanwPb9JGeFVSIcKyzUsz_sIbDR5bL1DK7w-jvE2Xvk510UfuM2nnJl3Bj0dOo6bLI5fJrRU97x0iXlkpukZ8xDngA"
                       />
                     </div>
@@ -338,7 +348,7 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
         </div>
 
         {/* ==================== CATEGORY 2: Fun & Experimental AI Projects ==================== */}
-        <div className="space-y-5 relative">
+        <div data-project-group className="space-y-5 relative">
           {/* Category Title Bar & Doodle */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -347,7 +357,11 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
                   <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                 </svg>
               </div>
-              <h3 className="text-2xl font-bold text-gray-950">Fun &amp; Experimental AI Projects</h3>
+              <h3 className="text-2xl font-bold text-gray-950">
+                <span data-heading-mask className="inline-block overflow-hidden align-bottom py-0.5 -my-0.5">
+                  <span data-heading-inner className="inline-block">Fun &amp; Experimental AI Projects</span>
+                </span>
+              </h3>
               <span className="px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold">
                 LLM &amp; Bots
               </span>
@@ -363,11 +377,15 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
           </div>
 
           {/* Large Spotlight Card */}
-          <article className="bg-white rounded-3xl border border-gray-200/90 shadow-xs hover:shadow-xl transition-all duration-300 p-6 sm:p-9 group relative overflow-hidden">
+          <article data-project-card className="bg-white rounded-3xl border border-gray-200/90 shadow-xs hover:shadow-xl transition-all duration-300 p-6 sm:p-9 group relative overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Left: Phone Chat Mockup Container with Interactive Features */}
               <div className="lg:col-span-5 flex items-center justify-center">
-                <div className="w-full max-w-sm bg-indigo-50/40 p-4 rounded-3xl border border-indigo-100/80 shadow-inner relative flex flex-col sm:flex-row gap-3.5 sm:gap-3 items-center">
+                <div className="w-full max-w-sm rounded-3xl overflow-hidden">
+                  <div
+                    data-project-media
+                    className="w-full bg-indigo-50/40 p-4 rounded-3xl border border-indigo-100/80 shadow-inner relative flex flex-col sm:flex-row gap-3.5 sm:gap-3 items-center group-hover:scale-105 transition-transform duration-500 ease-out will-change-transform"
+                  >
                   {/* Smartphone frame */}
                   <div className="w-full max-w-[270px] sm:max-w-none sm:w-3/5 bg-white rounded-2xl border-2 border-slate-900 shadow-lg overflow-hidden flex flex-col text-left">
                     {/* Phone Top Speaker & Camera */}
@@ -476,6 +494,7 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
                       <span className="truncate text-[11px]">Fun Challenges</span>
                     </button>
                   </div>
+                  </div>
                 </div>
               </div>
 
@@ -498,7 +517,7 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
                   </span>
                 </div>
 
-                <h4 className="text-2xl sm:text-3xl font-extrabold text-gray-950 group-hover:text-amber-900 transition-colors">
+                <h4 className="text-2xl sm:text-3xl font-extrabold text-gray-950 group-hover:text-amber-900 transition-all duration-300 ease-out group-hover:translate-x-1.5">
                   Leakage AI — Smart Expense Tracker
                 </h4>
                 <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
@@ -554,7 +573,7 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
         </div>
 
         {/* ==================== CATEGORY 3: Social Media & Viral Growth ==================== */}
-        <div className="space-y-5 relative">
+        <div data-project-group className="space-y-5 relative">
           {/* Category Title Bar & Doodle */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -563,7 +582,11 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
                   <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
               </div>
-              <h3 className="text-2xl font-bold text-gray-950">Social Media &amp; Viral Growth</h3>
+              <h3 className="text-2xl font-bold text-gray-950">
+                <span data-heading-mask className="inline-block overflow-hidden align-bottom py-0.5 -my-0.5">
+                  <span data-heading-inner className="inline-block">Social Media &amp; Viral Growth</span>
+                </span>
+              </h3>
               <span className="px-3 py-0.5 rounded-full bg-pink-100 text-pink-600 text-xs font-semibold">
                 225K+ in 28 Days
               </span>
@@ -577,11 +600,15 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
           </div>
 
           {/* Large Viral Growth Spotlight Card */}
-          <article className="bg-white rounded-3xl border border-gray-200/90 shadow-xs hover:shadow-xl transition-all duration-300 p-6 sm:p-9 group relative overflow-hidden">
+          <article data-project-card className="bg-white rounded-3xl border border-gray-200/90 shadow-xs hover:shadow-xl transition-all duration-300 p-6 sm:p-9 group relative overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Left: Facebook Analytics Dashboard Graphic */}
               <div className="lg:col-span-5 flex items-center justify-center">
-                <div className="w-full max-w-sm bg-pink-50/40 p-5 rounded-3xl border border-pink-100 shadow-inner relative space-y-4">
+                <div className="w-full max-w-sm rounded-3xl overflow-hidden">
+                  <div
+                    data-project-media
+                    className="w-full bg-pink-50/40 p-5 rounded-3xl border border-pink-100 shadow-inner relative space-y-4 group-hover:scale-105 transition-transform duration-500 ease-out will-change-transform"
+                  >
                   {/* Facebook Page Header */}
                   <div className="bg-white rounded-2xl p-3 border border-gray-200 shadow-xs flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xl">
@@ -630,6 +657,7 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
                       </div>
                     </div>
                   </div>
+                  </div>
                 </div>
               </div>
 
@@ -650,7 +678,7 @@ export default function ProjectsSection({ onOpenProjectModal }: ProjectsSectionP
                   </span>
                 </div>
 
-                <h4 className="text-2xl sm:text-3xl font-extrabold text-gray-950 group-hover:text-pink-700 transition-colors">
+                <h4 className="text-2xl sm:text-3xl font-extrabold text-gray-950 group-hover:text-pink-700 transition-all duration-300 ease-out group-hover:translate-x-1.5">
                   Viral Facebook Community &amp; Content
                 </h4>
                 <p className="text-gray-600 text-sm sm:text-base leading-relaxed">

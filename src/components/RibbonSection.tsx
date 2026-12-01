@@ -12,7 +12,7 @@ export default function RibbonSection() {
   return (
     <section
       aria-label="Personal attributes ticker"
-      className="relative w-full overflow-hidden border-y border-gray-200/90 bg-white/70 backdrop-blur-sm select-none marquee-container transition-colors duration-300 hover:bg-white/95 my-4 py-3"
+      className="relative z-20 w-full overflow-hidden border-y border-gray-200/90 bg-white/70 backdrop-blur-sm select-none marquee-container transition-colors duration-300 hover:bg-white/95 my-4 py-3"
     >
       <div className="marquee-track flex items-center gap-0 text-slate-600 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase">
         {/* Loop 1 */}

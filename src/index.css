@@ -15,6 +15,23 @@ html {
   scroll-behavior: smooth;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
 body {
   background-color: #fbfbfd;
   min-height: 100vh;
@@ -113,3 +130,19 @@ a, button, [role="button"], input[type="submit"], input[type="button"], select, 
   background: #94a3b8;
 }
 
+/* Respect prefers-reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-portrait,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .doodle-wobble,
+  .marker-highlight::after {
+    transition: none !important;
+  }
+}

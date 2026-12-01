@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import GuitarStringCanvas from './components/GuitarStringCanvas';
 import CursorFollower from './components/CursorFollower';
 import Navigation from './components/Navigation';
@@ -12,14 +12,30 @@ import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import ContactModal from './components/ContactModal';
+import PageIntro from './components/PageIntro';
+import { usePortfolioMotion } from './hooks/usePortfolioMotion';
 import type { ProjectItem } from './types';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroDone(true);
+  }, []);
+
+  usePortfolioMotion({ rootRef, introDone });
 
   return (
-    <div className="relative min-h-screen font-sans text-gray-800 antialiased selection:bg-yellow-200 selection:text-black">
+    <div
+      ref={rootRef}
+      className="relative min-h-screen font-sans text-gray-800 antialiased selection:bg-yellow-200 selection:text-black"
+    >
+      {/* Short page-load intro with percentage counter */}
+      <PageIntro onComplete={handleIntroComplete} />
+
       {/* 1. Liquid Interactive Grid Canvas (Guitar String Harmonics) */}
       <GuitarStringCanvas />
 

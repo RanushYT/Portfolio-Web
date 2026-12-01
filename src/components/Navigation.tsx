@@ -1,4 +1,5 @@
 import { useEffect, useState, type MouseEvent } from 'react';
+import { scrollToSectionId } from '../lib/smoothScroll';
 import type { NavItem } from '../types';
 
 const NAV_ITEMS: NavItem[] = [
@@ -40,10 +41,7 @@ export default function Navigation() {
   const scrollToSection = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const targetId = href.substring(1);
-    const targetEl = document.getElementById(targetId);
-    if (targetEl) {
-      targetEl.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToSectionId(targetId);
   };
 
   return (
