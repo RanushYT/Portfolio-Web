@@ -190,15 +190,34 @@ export default function ProjectsSection({
 }: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('All');
   const [startIndex, setStartIndex] = useState(0);
+  const [visibleCount, setVisibleCount] = useState<number>(() => {
+    if (typeof window === 'undefined') return 3;
+    if (window.innerWidth < 768) return 1;
+    if (window.innerWidth < 1024) return 2;
+    return 3;
+  });
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [isSocialProofOpen, setIsSocialProofOpen] = useState(false);
+
+  useEffect(() => {
+    const updateVisibleCount = () => {
+      if (window.innerWidth < 768) {
+        setVisibleCount(1);
+      } else if (window.innerWidth < 1024) {
+        setVisibleCount(2);
+      } else {
+        setVisibleCount(3);
+      }
+    };
+    window.addEventListener('resize', updateVisibleCount);
+    return () => window.removeEventListener('resize', updateVisibleCount);
+  }, []);
 
   const filteredCards =
     activeFilter === 'All'
       ? SHOWCASE_CARDS
       : SHOWCASE_CARDS.filter((card) => card.filterCategory === activeFilter);
 
-  const visibleCount = 3;
   const maxStart = Math.max(0, filteredCards.length - visibleCount);
   const clampedStart = Math.min(startIndex, maxStart);
 
@@ -285,7 +304,7 @@ export default function ProjectsSection({
         {/* Continuous Sliding Track (moves 1 card at a time without reloading) */}
         <div className="flex-1 min-w-0 overflow-hidden py-2">
           <motion.div
-            animate={{ x: `-${clampedStart * (100 / 3)}%` }}
+            animate={{ x: `-${clampedStart * (100 / visibleCount)}%` }}
             transition={{ type: 'spring', stiffness: 260, damping: 28 }}
             className="flex -mx-3"
           >

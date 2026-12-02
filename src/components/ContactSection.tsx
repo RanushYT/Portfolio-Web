@@ -85,7 +85,7 @@ export default function ContactSection({ onOpenMessageModal }: ContactSectionPro
           <h3 className="text-xs font-bold tracking-[0.16em] uppercase text-gray-950 mb-4">
             CONNECT
           </h3>
-          <ul className="space-y-3.5">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-3 lg:block lg:space-y-3.5">
             {CONTACT_CHANNELS.map((channel) => {
               const Icon = channel.icon;
               const isExternal = channel.href.startsWith('http');

@@ -132,7 +132,7 @@ export default function CursorFollower() {
     <div
       ref={pillRef}
       id="cursor-follower-pill"
-      className={`fixed top-0 left-0 pointer-events-none z-[9999] transition-opacity duration-200 will-change-transform ${
+      className={`hidden md:block fixed top-0 left-0 pointer-events-none z-[9999] transition-opacity duration-200 will-change-transform ${
         isVisible ? 'opacity-100' : 'opacity-0'
       }`}
       style={{ transform: 'translate3d(-100px, -100px, 0)' }}

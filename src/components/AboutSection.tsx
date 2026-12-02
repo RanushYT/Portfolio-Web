@@ -63,75 +63,75 @@ export default function AboutSection() {
 
           {/* Column 2: 2x2 Sharp Editorial Matrix (4 cols) */}
           <div className="lg:col-span-4 relative">
-            <div className="grid grid-cols-1 sm:grid-cols-2 border border-white/15 bg-black">
+            <div className="grid grid-cols-2 border border-white/15 bg-black">
               {/* Cell 01: 2nd Year Student */}
-              <div className="relative z-0 hover:z-20 p-5 bg-black border-b sm:border-r border-white/15 hover:bg-zinc-950 hover:ring-1 hover:ring-white/65 hover:scale-[1.06] hover:shadow-[0_14px_34px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out flex flex-col justify-between min-h-[144px] cursor-default">
-                <div className="flex items-center justify-between text-zinc-500 mb-4">
-                  <span className="font-mono text-[11px] tracking-widest">01</span>
+              <div className="relative z-0 hover:z-20 p-3.5 sm:p-5 bg-black border-b border-r border-white/15 hover:bg-zinc-950 hover:ring-1 hover:ring-white/65 hover:scale-[1.06] hover:shadow-[0_14px_34px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out flex flex-col justify-between min-h-[108px] sm:min-h-[144px] cursor-default">
+                <div className="flex items-center justify-between text-zinc-500 mb-2 sm:mb-4">
+                  <span className="font-mono text-[10px] sm:text-[11px] tracking-widest">01</span>
                   <svg className="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
                     <path d="M12 14l9-5-9-5-9 5 9 5z" strokeLinecap="round" strokeLinejoin="round" />
                     <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-[15px] font-semibold text-white tracking-tight">
+                  <h3 className="text-xs sm:text-[15px] font-semibold text-white tracking-tight">
                     2nd Year Student
                   </h3>
-                  <p className="text-xs text-zinc-400 mt-1 leading-snug">
+                  <p className="text-[11px] sm:text-xs text-zinc-400 mt-1 leading-snug">
                     University of Peradeniya • Comp Eng
                   </p>
                 </div>
               </div>
 
               {/* Cell 02: AI & Automation */}
-              <div className="relative z-0 hover:z-20 p-5 bg-black border-b border-white/15 hover:bg-zinc-950 hover:ring-1 hover:ring-white/65 hover:scale-[1.06] hover:shadow-[0_14px_34px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out flex flex-col justify-between min-h-[144px] cursor-default">
-                <div className="flex items-center justify-between text-zinc-500 mb-4">
-                  <span className="font-mono text-[11px] tracking-widest">02</span>
+              <div className="relative z-0 hover:z-20 p-3.5 sm:p-5 bg-black border-b border-white/15 hover:bg-zinc-950 hover:ring-1 hover:ring-white/65 hover:scale-[1.06] hover:shadow-[0_14px_34px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out flex flex-col justify-between min-h-[108px] sm:min-h-[144px] cursor-default">
+                <div className="flex items-center justify-between text-zinc-500 mb-2 sm:mb-4">
+                  <span className="font-mono text-[10px] sm:text-[11px] tracking-widest">02</span>
                   <svg className="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
                     <path d="M13 10V3L4 14h7v7l9-11h-7z" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-[15px] font-semibold text-white tracking-tight">
+                  <h3 className="text-xs sm:text-[15px] font-semibold text-white tracking-tight">
                     AI &amp; Automation
                   </h3>
-                  <p className="text-xs text-zinc-400 mt-1 leading-snug">
+                  <p className="text-[11px] sm:text-xs text-zinc-400 mt-1 leading-snug">
                     LLMs &amp; intelligent workflow agents
                   </p>
                 </div>
               </div>
 
               {/* Cell 03: Content Creator */}
-              <div className="relative z-0 hover:z-20 p-5 bg-black border-b sm:border-b-0 sm:border-r border-white/15 hover:bg-zinc-950 hover:ring-1 hover:ring-white/65 hover:scale-[1.06] hover:shadow-[0_14px_34px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out flex flex-col justify-between min-h-[144px] cursor-default">
-                <div className="flex items-center justify-between text-zinc-500 mb-4">
-                  <span className="font-mono text-[11px] tracking-widest">03</span>
+              <div className="relative z-0 hover:z-20 p-3.5 sm:p-5 bg-black border-r border-white/15 hover:bg-zinc-950 hover:ring-1 hover:ring-white/65 hover:scale-[1.06] hover:shadow-[0_14px_34px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out flex flex-col justify-between min-h-[108px] sm:min-h-[144px] cursor-default">
+                <div className="flex items-center justify-between text-zinc-500 mb-2 sm:mb-4">
+                  <span className="font-mono text-[10px] sm:text-[11px] tracking-widest">03</span>
                   <svg className="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
                     <path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-[15px] font-semibold text-white tracking-tight">
+                  <h3 className="text-xs sm:text-[15px] font-semibold text-white tracking-tight">
                     Content Creator
                   </h3>
-                  <p className="text-xs text-zinc-400 mt-1 leading-snug">
+                  <p className="text-[11px] sm:text-xs text-zinc-400 mt-1 leading-snug">
                     225K+ Facebook • 10K+ YouTube
                   </p>
                 </div>
               </div>
 
               {/* Cell 04: Completed Projects */}
-              <div className="relative z-0 hover:z-20 p-5 bg-black hover:bg-zinc-950 hover:ring-1 hover:ring-white/65 hover:scale-[1.06] hover:shadow-[0_14px_34px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out flex flex-col justify-between min-h-[144px] cursor-default">
-                <div className="flex items-center justify-between text-zinc-500 mb-4">
-                  <span className="font-mono text-[11px] tracking-widest">04</span>
+              <div className="relative z-0 hover:z-20 p-3.5 sm:p-5 bg-black hover:bg-zinc-950 hover:ring-1 hover:ring-white/65 hover:scale-[1.06] hover:shadow-[0_14px_34px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out flex flex-col justify-between min-h-[108px] sm:min-h-[144px] cursor-default">
+                <div className="flex items-center justify-between text-zinc-500 mb-2 sm:mb-4">
+                  <span className="font-mono text-[10px] sm:text-[11px] tracking-widest">04</span>
                   <svg className="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
                     <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-[15px] font-semibold text-white tracking-tight">
+                  <h3 className="text-xs sm:text-[15px] font-semibold text-white tracking-tight">
                     Completed Projects
                   </h3>
-                  <p className="text-xs text-zinc-400 mt-1 leading-snug">
+                  <p className="text-[11px] sm:text-xs text-zinc-400 mt-1 leading-snug">
                     5+ Projects • AI, Robotics &amp; Desktop
                   </p>
                 </div>

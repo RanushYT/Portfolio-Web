@@ -52,7 +52,7 @@ export default function Navigation() {
       <nav
         id="navbar-links"
         aria-label="Main Navigation"
-        className="flex items-center bg-white/95 backdrop-blur-md px-2 sm:px-3 py-1.5 rounded-full border border-gray-200/80 shadow-sm text-xs sm:text-sm font-medium text-gray-600 gap-0.5 sm:gap-1 transition-shadow duration-200 hover:shadow-md max-w-full overflow-x-auto"
+        className="flex items-center bg-white/95 backdrop-blur-md px-1.5 sm:px-3 py-1.5 rounded-full border border-gray-200/80 shadow-sm text-xs sm:text-sm font-medium text-gray-600 gap-0.5 sm:gap-1 transition-shadow duration-200 hover:shadow-md max-w-full overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = activeSection === item.href.substring(1);
@@ -61,7 +61,7 @@ export default function Navigation() {
               key={item.href}
               href={item.href}
               onClick={(e) => scrollToSection(e, item.href)}
-              className={`nav-link px-3 sm:px-4 py-1.5 rounded-full transition-all duration-200 whitespace-nowrap ${
+              className={`nav-link px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full transition-all duration-200 whitespace-nowrap ${
                 isActive
                   ? 'bg-slate-100 text-gray-900 font-semibold shadow-xs scale-100'
                   : 'text-gray-600 hover:text-black hover:bg-slate-100 hover:scale-105'
