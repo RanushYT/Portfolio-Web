@@ -1,4 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motion, useScroll, useSpring } from 'motion/react';
+
+gsap.registerPlugin(ScrollTrigger);
 import {
   ArrowDownToLine,
   ArrowLeft,
@@ -165,6 +170,204 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
   const [karaokeTheme, setKaraokeTheme] = useState<'dark' | 'light'>('dark');
   const [fullscreenStyle, setFullscreenStyle] = useState<FullscreenStyle>('standard');
   const [activeNav, setActiveNav] = useState('overview');
+  const pageRef = useRef<HTMLDivElement | null>(null);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      // 1. Dramatic Hero Entrance
+      const heroItems = gsap.utils.toArray<HTMLElement>('[data-lyrix-hero-item]');
+      if (heroItems.length > 0) {
+        gsap.fromTo(
+          heroItems,
+          { y: 44, opacity: 0, filter: 'blur(8px)' },
+          {
+            y: 0,
+            opacity: 1,
+            filter: 'blur(0px)',
+            duration: 0.9,
+            stagger: 0.09,
+            ease: 'power4.out',
+            clearProps: 'transform,opacity,filter',
+          },
+        );
+      }
+
+      // 2. Hero Scroll Compression & Parallax
+      const heroBlock = root.querySelector<HTMLElement>('[data-lyrix-hero]');
+      if (heroBlock) {
+        gsap.fromTo(
+          heroBlock,
+          { y: 0, scale: 1, opacity: 1 },
+          {
+            y: -56,
+            scale: 0.94,
+            opacity: 0.25,
+            ease: 'none',
+            transformOrigin: 'center top',
+            scrollTrigger: {
+              trigger: heroBlock,
+              start: 'top 90px',
+              end: 'bottom top',
+              scrub: true,
+            },
+          },
+        );
+      }
+
+      // 3. 3D Perspective Tilt-Up for Flagship Media Stages
+      gsap.utils.toArray<HTMLElement>('[data-lyrix-stage]').forEach((stage) => {
+        gsap.fromTo(
+          stage,
+          {
+            y: 80,
+            opacity: 0,
+            scale: 0.91,
+            rotateX: 9,
+            transformPerspective: 1200,
+          },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            rotateX: 0,
+            duration: 0.95,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: stage,
+              start: 'top 86%',
+              once: true,
+            },
+          },
+        );
+      });
+
+      // 4. Kinetic Eyebrows & Clipped Headings
+      gsap.utils.toArray<HTMLElement>('[data-lyrix-eyebrow]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { x: -28, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true,
+            },
+          },
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>('[data-lyrix-heading]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { clipPath: 'inset(0 0 100% 0)', y: 34, opacity: 0 },
+          {
+            clipPath: 'inset(0 0 0% 0)',
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease: 'power4.out',
+            clearProps: 'transform,opacity,clipPath',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true,
+            },
+          },
+        );
+      });
+
+      // 5. Staggered Card Cascades
+      gsap.utils.toArray<HTMLElement>('[data-lyrix-stagger-group]').forEach((group) => {
+        const cards = group.querySelectorAll<HTMLElement>('[data-lyrix-card]');
+        if (cards.length === 0) return;
+
+        gsap.fromTo(
+          cards,
+          { y: 52, opacity: 0, scale: 0.93 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.75,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: group,
+              start: 'top 85%',
+              once: true,
+            },
+          },
+        );
+      });
+
+      // 6. Audio Architecture Flow Cascade
+      const arch = root.querySelector<HTMLElement>('[data-lyrix-arch]');
+      if (arch) {
+        const steps = arch.querySelectorAll<HTMLElement>('[data-lyrix-arch-step]');
+        if (steps.length > 0) {
+          gsap.fromTo(
+            steps,
+            { x: -36, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.7,
+              stagger: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: arch,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          );
+        }
+      }
+
+      // 7. Alternating Left/Right Engineering Challenge Cards
+      gsap.utils.toArray<HTMLElement>('[data-lyrix-challenge]').forEach((card, idx) => {
+        gsap.fromTo(
+          card,
+          { x: idx % 2 === 0 ? -42 : 42, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.75,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 86%',
+              once: true,
+            },
+          },
+        );
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
 
   const scrollToSection = (sectionId: string, navKey: string) => {
     setActiveNav(navKey);
@@ -176,11 +379,18 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
 
   return (
     <div
-      className="min-h-screen bg-[#0b0b0d] text-[#e5e1e4] antialiased selection:bg-[#FF5500] selection:text-white flex flex-col justify-between relative z-20"
+      ref={pageRef}
+      className="min-h-screen bg-[#0b0b0d] text-[#e5e1e4] antialiased selection:bg-[#FF5500] selection:text-white flex flex-col justify-between relative z-20 overflow-x-clip"
       style={{ fontFamily: "'Geist', 'Plus Jakarta Sans', sans-serif" }}
     >
       {/* Fixed Obsidian Top Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#08080A]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
+        {/* Electric Ember Scroll Progress Beam */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX, transformOrigin: '0% 50%' }}
+          className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#FF3300] via-[#FF5500] to-[#FF9F1C] shadow-[0_0_14px_rgba(255,85,0,0.9)] pointer-events-none"
+        />
         <div className="h-16 max-w-[1400px] mx-auto px-4 sm:px-10 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 sm:gap-5 shrink-0">
             <button
@@ -302,9 +512,10 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
           </div>
 
           {/* Hero Editorial Headline Block */}
-          <section className="relative mb-10">
+          <section data-lyrix-hero className="relative mb-10">
             <div className="space-y-4 max-w-5xl">
               <h1
+                data-lyrix-hero-item
                 className="text-4xl sm:text-6xl lg:text-[5rem] font-bold text-white uppercase tracking-[-0.04em] leading-none"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
@@ -316,17 +527,17 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
                 <span className="text-[#D4D4D8] font-light">&amp;</span> LYRICS STUDIO
               </h1>
 
-              <p className="text-base sm:text-lg text-[#F4F4F5] max-w-3xl pt-2 leading-relaxed">
+              <p data-lyrix-hero-item className="text-base sm:text-lg text-[#F4F4F5] max-w-3xl pt-2 leading-relaxed">
                 A modern Windows desktop music experience that brings music playback and real-time synchronized lyrics together. Listen to your favourite tracks through built-in YouTube playback or YouTube Music integration, while LYRIX automatically detects songs and displays synchronized lyrics in a beautiful, immersive interface.
               </p>
 
-              <p className="text-sm sm:text-base text-[#D4D4D8] max-w-2xl leading-relaxed">
+              <p data-lyrix-hero-item className="text-sm sm:text-base text-[#D4D4D8] max-w-2xl leading-relaxed">
                 Customize your listening experience with floating lyrics overlays, multiple full-screen lyric modes, karaoke-style word highlighting, and personalized display settings.
               </p>
             </div>
 
             {/* Hero Action Buttons */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-6">
+            <div data-lyrix-hero-item className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-6">
               <a
                 href={DOWNLOAD_URL}
                 target="_blank"
@@ -352,8 +563,8 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
           </section>
 
           {/* My Role / Problem / Result */}
-          <section className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 mb-8 md:mb-12">
-            <div className="bg-[#141417] border border-white/10 rounded-xl p-4 sm:p-6 space-y-1.5 sm:space-y-2">
+          <section data-lyrix-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 mb-8 md:mb-12">
+            <div data-lyrix-card className="bg-[#141417] border border-white/10 rounded-xl p-4 sm:p-6 space-y-1.5 sm:space-y-2">
               <span
                 className="text-xs font-semibold text-[#FF5500] tracking-wider uppercase"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
@@ -365,7 +576,7 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
               </p>
             </div>
 
-            <div className="bg-[#141417] border border-white/10 rounded-xl p-5 sm:p-6 space-y-2">
+            <div data-lyrix-card className="bg-[#141417] border border-white/10 rounded-xl p-5 sm:p-6 space-y-2">
               <span
                 className="text-xs font-semibold text-[#FF5500] tracking-wider uppercase"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
@@ -377,7 +588,7 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
               </p>
             </div>
 
-            <div className="bg-[#141417] border border-white/10 rounded-xl p-5 sm:p-6 space-y-2">
+            <div data-lyrix-card className="bg-[#141417] border border-white/10 rounded-xl p-5 sm:p-6 space-y-2">
               <span
                 className="text-xs font-semibold text-[#FF5500] tracking-wider uppercase"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
@@ -391,7 +602,11 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
           </section>
 
           {/* Interactive Interface & Lyric Modes Showcase */}
-          <section className="w-full bg-[#141417] border border-white/10 rounded-xl p-4 sm:p-8 lg:p-10 shadow-2xl mb-12 space-y-6">
+          <section
+            id="lyrix-viewport"
+            data-lyrix-stage
+            className="w-full bg-[#141417] border border-white/10 rounded-xl p-4 sm:p-8 lg:p-10 shadow-2xl mb-12 space-y-6 scroll-mt-20"
+          >
             {/* Header with Segmented Switcher */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div>
@@ -586,12 +801,14 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
           <section className="mb-12 space-y-5">
             <div className="max-w-4xl mx-auto">
               <span
-                className="text-xs text-[#FF5500] uppercase tracking-wider font-semibold"
+                data-lyrix-eyebrow
+                className="text-xs text-[#FF5500] uppercase tracking-wider font-semibold inline-block"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
               >
                 // PRODUCT DEMO
               </span>
               <h2
+                data-lyrix-heading
                 className="text-2xl sm:text-4xl font-semibold text-white uppercase tracking-[-0.02em] mt-1"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
@@ -602,7 +819,7 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
               </p>
             </div>
 
-            <div className="max-w-4xl mx-auto bg-[#141417] border border-white/10 rounded-xl overflow-hidden shadow-2xl">
+            <div data-lyrix-stage className="max-w-4xl mx-auto bg-[#141417] border border-white/10 rounded-xl overflow-hidden shadow-2xl">
               <div className="aspect-video bg-[#08080A]">
                 <video
                   src="/assets/lyrix/Demo.mp4"
@@ -631,12 +848,14 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
           <section className="space-y-6 mb-12">
             <div className="space-y-1">
               <span
-                className="text-xs text-[#FF5500] uppercase tracking-wider font-semibold"
+                data-lyrix-eyebrow
+                className="text-xs text-[#FF5500] uppercase tracking-wider font-semibold inline-block"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
               >
                 // CAPABILITY MATRIX
               </span>
               <h2
+                data-lyrix-heading
                 className="text-3xl sm:text-5xl font-semibold text-white uppercase tracking-[-0.03em]"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
@@ -681,12 +900,13 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
             </div>
 
             {/* Desktop Bento Grid (unchanged) */}
-            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div data-lyrix-stagger-group className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {CAPABILITY_CARDS.map((card) => {
                 const Icon = card.icon;
                 return (
                   <div
                     key={card.module}
+                    data-lyrix-card
                     className="group bg-[#141417] border border-white/10 hover:border-[#FF5500]/45 hover:bg-[#19191d] transition-all duration-300 p-6 rounded-xl flex flex-col justify-between space-y-4 shadow-md"
                   >
                     <div className="space-y-4">
@@ -725,12 +945,14 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
           >
             <div>
               <span
-                className="text-xs text-[#FF5500] uppercase tracking-wider font-semibold"
+                data-lyrix-eyebrow
+                className="text-xs text-[#FF5500] uppercase tracking-wider font-semibold inline-block"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
               >
                 // LYRICS ENGINE
               </span>
               <h2
+                data-lyrix-heading
                 className="text-2xl sm:text-4xl font-semibold text-white uppercase tracking-[-0.02em] mt-1"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
@@ -738,8 +960,8 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-[#0b0b0d] border border-white/10 rounded-xl p-5 space-y-2">
+            <div data-lyrix-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div data-lyrix-card className="bg-[#0b0b0d] border border-white/10 rounded-xl p-5 space-y-2">
                 <div
                   className="text-xs text-[#FF5500] font-semibold"
                   style={{ fontFamily: "'JetBrains Mono', monospace" }}
@@ -752,7 +974,7 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
                 </p>
               </div>
 
-              <div className="bg-[#0b0b0d] border border-white/10 rounded-xl p-5 space-y-2">
+              <div data-lyrix-card className="bg-[#0b0b0d] border border-white/10 rounded-xl p-5 space-y-2">
                 <div
                   className="text-xs text-[#FF5500] font-semibold"
                   style={{ fontFamily: "'JetBrains Mono', monospace" }}
@@ -765,7 +987,7 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
                 </p>
               </div>
 
-              <div className="bg-[#0b0b0d] border border-white/10 rounded-xl p-5 space-y-2">
+              <div data-lyrix-card className="bg-[#0b0b0d] border border-white/10 rounded-xl p-5 space-y-2">
                 <div
                   className="text-xs text-[#FF5500] font-semibold"
                   style={{ fontFamily: "'JetBrains Mono', monospace" }}
@@ -787,12 +1009,14 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
           >
             <div>
               <span
-                className="text-xs text-[#FF5500] uppercase tracking-wider font-semibold"
+                data-lyrix-eyebrow
+                className="text-xs text-[#FF5500] uppercase tracking-wider font-semibold inline-block"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
               >
                 // AUDIO ARCHITECTURE
               </span>
               <h2
+                data-lyrix-heading
                 className="text-2xl sm:text-4xl font-semibold text-white uppercase tracking-[-0.02em] mt-1"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
@@ -804,9 +1028,9 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
             </div>
 
             {/* Architecture Flow Diagram */}
-            <div className="grid grid-cols-1 lg:grid-cols-11 gap-4 items-center">
+            <div data-lyrix-arch className="grid grid-cols-1 lg:grid-cols-11 gap-4 items-center">
               {/* Sources */}
-              <div className="lg:col-span-4 space-y-3">
+              <div data-lyrix-arch-step className="lg:col-span-4 space-y-3">
                 <div className="bg-[#0b0b0d] border border-[#FF5500]/40 rounded-xl p-4">
                   <span
                     className="text-xs text-[#FF5500] font-semibold"
@@ -846,7 +1070,7 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
               </div>
 
               {/* PlaybackManager */}
-              <div className="lg:col-span-2 bg-[#1c1c20] border border-[#FF5500]/50 rounded-xl p-5 text-center space-y-1.5 shadow-[0_0_24px_rgba(255,85,0,0.12)]">
+              <div data-lyrix-arch-step className="lg:col-span-2 bg-[#1c1c20] border border-[#FF5500]/50 rounded-xl p-5 text-center space-y-1.5 shadow-[0_0_24px_rgba(255,85,0,0.12)]">
                 <Cpu className="w-6 h-6 text-[#FF5500] mx-auto" />
                 <div className="text-base font-bold text-white">PlaybackManager</div>
                 <div
@@ -865,7 +1089,7 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
               </div>
 
               {/* Consumers */}
-              <div className="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-2.5">
+              <div data-lyrix-arch-step className="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-2.5">
                 {['Now Playing Bar', 'Lyrics Manager', 'Full-Screen Player', 'Floating Overlay'].map(
                   (target) => (
                     <div
@@ -888,12 +1112,14 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
           >
             <div>
               <span
-                className="text-xs text-[#FF5500] uppercase tracking-wider font-semibold"
+                data-lyrix-eyebrow
+                className="text-xs text-[#FF5500] uppercase tracking-wider font-semibold inline-block"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
               >
                 // DESIGN SYSTEM
               </span>
               <h2
+                data-lyrix-heading
                 className="text-2xl sm:text-4xl font-semibold text-white uppercase tracking-[-0.02em] mt-1"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
@@ -901,9 +1127,9 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div data-lyrix-stagger-group className="grid grid-cols-1 lg:grid-cols-3 gap-5">
               {/* Color Palette */}
-              <div className="bg-[#0b0b0d] border border-white/10 rounded-xl p-5 space-y-3">
+              <div data-lyrix-card className="bg-[#0b0b0d] border border-white/10 rounded-xl p-5 space-y-3">
                 <div
                   className="text-xs text-[#FF5500] font-semibold"
                   style={{ fontFamily: "'JetBrains Mono', monospace" }}
@@ -934,7 +1160,7 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
               </div>
 
               {/* Typography */}
-              <div className="bg-[#0b0b0d] border border-white/10 rounded-xl p-5 space-y-3">
+              <div data-lyrix-card className="bg-[#0b0b0d] border border-white/10 rounded-xl p-5 space-y-3">
                 <div
                   className="text-xs text-[#FF5500] font-semibold"
                   style={{ fontFamily: "'JetBrains Mono', monospace" }}
@@ -968,7 +1194,7 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
               </div>
 
               {/* Dark & Light Theme Support */}
-              <div className="bg-[#0b0b0d] border border-white/10 rounded-xl p-5 space-y-3">
+              <div data-lyrix-card className="bg-[#0b0b0d] border border-white/10 rounded-xl p-5 space-y-3">
                 <div
                   className="text-xs text-[#FF5500] font-semibold"
                   style={{ fontFamily: "'JetBrains Mono', monospace" }}
@@ -1046,6 +1272,7 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
                 {CHALLENGES.map((item) => (
                   <div
                     key={item.label}
+                    data-lyrix-challenge
                     className="bg-[#0b0b0d] border border-white/10 rounded-xl p-4 space-y-2"
                   >
                     <span
@@ -1084,10 +1311,11 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
               </h2>
             </div>
 
-            <div className="space-y-3">
+            <div data-lyrix-stagger-group className="space-y-3">
               {RELEASE_ITEMS.map((rel) => (
                 <div
                   key={rel.title}
+                  data-lyrix-card
                   className="bg-[#0b0b0d] border border-white/10 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="space-y-1">
