@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import GuitarStringCanvas from './components/GuitarStringCanvas';
 import CursorFollower from './components/CursorFollower';
 import Navigation from './components/Navigation';
 import HeroSection from './components/HeroSection';
 import RibbonSection from './components/RibbonSection';
 import AboutSection from './components/AboutSection';
-import WhatIDoSection from './components/WhatIDoSection';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
 import ContactSection from './components/ContactSection';
@@ -65,8 +63,6 @@ export default function App() {
         ref={rootRef}
         className="relative min-h-screen font-sans text-gray-800 antialiased selection:bg-yellow-200 selection:text-black"
       >
-        <GuitarStringCanvas />
-        <CursorFollower />
         <LyrixProjectPage onBack={handleBackToPortfolio} />
       </div>
     );
@@ -80,8 +76,16 @@ export default function App() {
       {/* Short page-load intro with percentage counter */}
       {!introDone && <PageIntro onComplete={handleIntroComplete} />}
 
-      {/* 1. Liquid Interactive Grid Canvas (Guitar String Harmonics) */}
-      <GuitarStringCanvas />
+      {/* 1. Static Subtle Grid Background */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none z-0"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(226, 232, 240, 0.72) 1px, transparent 1px), linear-gradient(to bottom, rgba(226, 232, 240, 0.72) 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
+        }}
+      />
 
       {/* 2. Dynamic Global Cursor Follower Pill */}
       <CursorFollower />
@@ -96,7 +100,6 @@ export default function App() {
           <HeroSection onConnectClick={() => setIsContactModalOpen(true)} />
           <RibbonSection />
           <AboutSection />
-          <WhatIDoSection />
           <ProjectsSection
             onOpenProjectModal={(project) => setSelectedProject(project)}
             onOpenLyrixPage={handleOpenLyrixPage}
