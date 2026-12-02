@@ -3,7 +3,6 @@ import {
   ArrowDownToLine,
   ArrowLeft,
   ArrowRight,
-  AudioLines,
   Compass,
   Cpu,
   ExternalLink,
@@ -12,8 +11,6 @@ import {
   Moon,
   Palette,
   PictureInPicture2,
-  Play,
-  SlidersHorizontal,
   Sparkles,
   Sun,
   Tv,
@@ -59,30 +56,6 @@ const FULLSCREEN_STYLES: Record<
 
 const GITHUB_URL = 'https://github.com/RanushYT/lyra';
 const DOWNLOAD_URL = 'https://github.com/RanushYT/lyra/releases';
-
-const MODE_CALLOUTS: Record<
-  ViewportMode,
-  {
-    title: string;
-    description: string;
-  }
-> = {
-  studio: {
-    title: 'Built-in YouTube Playback & YouTube Music Integration',
-    description:
-      'Stream tracks directly through the built-in YouTube player or connect YouTube Music via the Chrome extension. LYRIX automatically detects active songs and keeps your queue, playlists, and synchronized lyrics in one place.',
-  },
-  karaoke: {
-    title: 'Word-Level Karaoke Highlighting',
-    description:
-      'Follow every beat with word-by-word and syllable-level lyric highlighting over an adaptive blurred album-art backdrop.',
-  },
-  fullscreen: {
-    title: '4 Full-Screen Modes: Standard, Kinetic Pop, Focus Word & Kinetic Poster',
-    description:
-      'Switch between Standard, Kinetic Pop, Focus Word, and Kinetic Poster views with upcoming stanza previews and instant seek-on-click controls.',
-  },
-};
 
 const CAPABILITY_CARDS = [
   {
@@ -134,27 +107,6 @@ const UP_NEXT_STANZAS = [
   'Kabhi na kehna alvida',
   'Aa alvida',
   'O na na',
-];
-
-const SPECTROGRAM_BARS = [
-  'h-[30%] opacity-60',
-  'h-[55%] opacity-75',
-  'h-[85%]',
-  'h-[95%] animate-pulse',
-  'h-[100%] animate-pulse',
-  'h-[75%]',
-  'h-[60%] opacity-85',
-  'h-[40%] opacity-65',
-  'h-[88%]',
-  'h-[98%]',
-  'h-[65%]',
-  'h-[45%] opacity-70',
-  'h-[25%] opacity-45',
-  'h-[70%]',
-  'h-[85%]',
-  'h-[90%]',
-  'h-[50%] opacity-75',
-  'h-[20%] opacity-40',
 ];
 
 const TECH_STACK = [
@@ -213,9 +165,6 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
   const [karaokeTheme, setKaraokeTheme] = useState<'dark' | 'light'>('dark');
   const [fullscreenStyle, setFullscreenStyle] = useState<FullscreenStyle>('standard');
   const [activeNav, setActiveNav] = useState('overview');
-  const [offsetCalibrated, setOffsetCalibrated] = useState(false);
-
-  const activeCallout = MODE_CALLOUTS[mode];
 
   const scrollToSection = (sectionId: string, navKey: string) => {
     setActiveNav(navKey);
@@ -301,7 +250,7 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
 
         {/* Mobile Section Nav Strip */}
         <div
-          className="md:hidden flex items-center gap-2 overflow-x-auto px-4 py-2 border-t border-white/5 text-xs"
+          className="md:hidden flex items-center gap-2 overflow-x-auto px-4 py-2 border-t border-white/5 text-xs [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           style={{ fontFamily: "'JetBrains Mono', monospace" }}
         >
           {[
@@ -377,12 +326,12 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
             </div>
 
             {/* Hero Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-6">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-6">
               <a
                 href={DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF5500] hover:bg-[#FF6B00] text-[#08080A] font-bold text-sm sm:text-base shadow-[0_0_24px_rgba(255,85,0,0.35)] transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FF5500] hover:bg-[#FF6B00] text-[#08080A] font-bold text-sm sm:text-base shadow-[0_0_24px_rgba(255,85,0,0.35)] transition-all"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 <ArrowDownToLine className="w-4 h-4" />
@@ -393,7 +342,7 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#141417] hover:bg-[#222226] text-white border border-white/15 hover:border-[#FF5500]/50 font-semibold text-sm sm:text-base transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#141417] hover:bg-[#222226] text-white border border-white/15 hover:border-[#FF5500]/50 font-semibold text-sm sm:text-base transition-all"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
                 <span>View on GitHub</span>
@@ -403,8 +352,8 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
           </section>
 
           {/* My Role / Problem / Result */}
-          <section className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
-            <div className="bg-[#141417] border border-white/10 rounded-xl p-5 sm:p-6 space-y-2">
+          <section className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 mb-8 md:mb-12">
+            <div className="bg-[#141417] border border-white/10 rounded-xl p-4 sm:p-6 space-y-1.5 sm:space-y-2">
               <span
                 className="text-xs font-semibold text-[#FF5500] tracking-wider uppercase"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
@@ -631,111 +580,49 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
                 )}
               </div>
             )}
-
-            {/* Mode Descriptive Feature Callout */}
-            <div className="p-5 sm:p-6 bg-[#0b0b0d] border border-white/10 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#FF5500] shadow-[0_0_6px_rgba(255,85,0,0.8)] shrink-0" />
-                  <h3
-                    className="text-base sm:text-lg font-medium text-white"
-                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                  >
-                    {activeCallout.title}
-                  </h3>
-                </div>
-                <p className="text-sm sm:text-base text-[#D4D4D8] max-w-4xl">
-                  {activeCallout.description}
-                </p>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setOffsetCalibrated((prev) => !prev)}
-                  className={`px-4 py-2 border text-xs rounded transition-colors flex items-center gap-2 cursor-pointer ${
-                    offsetCalibrated
-                      ? 'bg-[#FF5500]/15 border-[#FF5500]/50 text-[#FF5500]'
-                      : 'bg-[#202024] hover:bg-[#28282e] border-white/10 text-white'
-                  }`}
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                >
-                  <SlidersHorizontal className="w-4 h-4 text-[#FF5500]" />
-                  <span>{offsetCalibrated ? 'OFFSET: +0.00ms' : 'CALIBRATE OFFSET'}</span>
-                </button>
-              </div>
-            </div>
           </section>
 
-          {/* Screenshots & Demo Video Placeholder Section */}
+          {/* Walkthrough Demo Video Section */}
           <section className="mb-12 space-y-5">
-            <div>
+            <div className="max-w-4xl mx-auto">
               <span
                 className="text-xs text-[#FF5500] uppercase tracking-wider font-semibold"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
               >
-                // MEDIA &amp; DEMO
+                // PRODUCT DEMO
               </span>
               <h2
                 className="text-2xl sm:text-4xl font-semibold text-white uppercase tracking-[-0.02em] mt-1"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               >
-                Screenshots &amp; Demo Showcase
+                Walkthrough Demo
               </h2>
               <p className="text-sm sm:text-base text-[#D4D4D8] mt-1">
-                Real captures from LYRIX on Windows, plus a dedicated slot for a walkthrough demo video.
+                Watch LYRIX running live on Windows — automatic song detection, word-level karaoke sync, and full-screen lyric modes in action.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-[#141417] border border-white/10 rounded-xl overflow-hidden flex flex-col">
-                <div className="aspect-video bg-[#08080A]">
-                  <img
-                    src="/assets/lyrix/youtube-music.jpg"
-                    alt="LYRIX Home & YouTube Music Studio"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-3.5 text-sm font-medium text-white">YouTube Music &amp; Home</div>
+            <div className="max-w-4xl mx-auto bg-[#141417] border border-white/10 rounded-xl overflow-hidden shadow-2xl">
+              <div className="aspect-video bg-[#08080A]">
+                <video
+                  src="/assets/lyrix/Demo.mp4"
+                  poster="/assets/lyrix/youtube-music.jpg"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-contain"
+                />
               </div>
-
-              <div className="bg-[#141417] border border-white/10 rounded-xl overflow-hidden flex flex-col">
-                <div className="aspect-video bg-[#08080A]">
-                  <img
-                    src="/assets/lyrix/karaoke-sync.jpg"
-                    alt="LYRIX Karaoke Word Sync"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-3.5 text-sm font-medium text-white">Karaoke Word Sync</div>
-              </div>
-
-              <div className="bg-[#141417] border border-white/10 rounded-xl overflow-hidden flex flex-col">
-                <div className="aspect-video bg-[#08080A]">
-                  <img
-                    src="/assets/lyrix/fullscreen-view.jpg"
-                    alt="LYRIX Full-Screen Kinetic View"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-3.5 text-sm font-medium text-white">Full-Screen Kinetic View</div>
-              </div>
-
-              {/* Demo Video / Custom Image Placeholder */}
-              <div className="bg-[#141417] border border-dashed border-[#FF5500]/45 rounded-xl overflow-hidden flex flex-col justify-between">
-                <div className="aspect-video bg-[#08080A] flex flex-col items-center justify-center p-4 text-center gap-2">
-                  <div className="w-11 h-11 rounded-full bg-[#FF5500]/15 border border-[#FF5500]/40 flex items-center justify-center text-[#FF5500]">
-                    <Play className="w-5 h-5 ml-0.5" />
-                  </div>
-                  <span
-                    className="text-xs text-[#F4F4F5] font-medium"
-                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                  >
-                    DEMO VIDEO / OVERLAY CAPTURE
-                  </span>
-                </div>
-                <div className="p-3.5 text-sm text-[#D4D4D8]">
-                  Placeholder for demo clip or floating overlay screenshot
-                </div>
+              <div className="px-4 py-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-sm font-medium text-white">
+                  LYRIX — Live Desktop Walkthrough
+                </span>
+                <span
+                  className="text-xs text-[#FF5500]"
+                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                >
+                  WINDOWS DESKTOP CAPTURE
+                </span>
               </div>
             </div>
           </section>
@@ -760,7 +647,41 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {/* Mobile Compact Feature List */}
+            <div className="md:hidden bg-[#141417] border border-white/10 rounded-xl divide-y divide-white/10 overflow-hidden">
+              {CAPABILITY_CARDS.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <div key={card.module} className="p-4 flex items-start gap-3.5">
+                    <div className="w-9 h-9 rounded-lg bg-[#FF5500]/15 border border-[#FF5500]/25 flex items-center justify-center text-[#FF5500] shrink-0 mt-0.5">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3
+                          className="text-sm font-semibold text-white leading-snug"
+                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                        >
+                          {card.title}
+                        </h3>
+                        <span
+                          className="text-[10px] text-[#A1A1AA] shrink-0"
+                          style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                        >
+                          {card.module.replace('MODULE ', '#')}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#D4D4D8] leading-relaxed">
+                        {card.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Bento Grid (unchanged) */}
+            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {CAPABILITY_CARDS.map((card) => {
                 const Icon = card.icon;
                 return (
@@ -794,37 +715,6 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
                   </div>
                 );
               })}
-            </div>
-          </section>
-
-          {/* Word-Level Synced Lyrics Sub-Section */}
-          <section className="p-6 bg-[#141417] border border-white/10 rounded-xl mb-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
-            <div className="space-y-2 max-w-xl">
-              <div
-                className="flex items-center gap-2 text-xs text-[#FF5500]"
-                style={{ fontFamily: "'JetBrains Mono', monospace" }}
-              >
-                <AudioLines className="w-4 h-4" />
-                <span>TIMELINE SYNCHRONIZATION</span>
-              </div>
-              <h4
-                className="text-2xl font-semibold text-white tracking-[-0.01em]"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                Word-Level Synced Lyrics
-              </h4>
-              <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed">
-                LYRIX maps word-level timestamps from lyrics providers to the playback timeline for smooth karaoke-style highlighting.
-              </p>
-            </div>
-
-            <div className="w-full md:w-80 h-24 bg-[#08080A] border border-white/10 rounded-lg p-2.5 flex items-end justify-between gap-1">
-              {SPECTROGRAM_BARS.map((barClass, i) => (
-                <div
-                  key={i}
-                  className={`w-1.5 bg-gradient-to-t from-[#FF3300] to-[#FF9F1C] rounded-full ${barClass}`}
-                />
-              ))}
             </div>
           </section>
 
