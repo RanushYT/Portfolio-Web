@@ -822,13 +822,18 @@ export default function LyrixProjectPage({ onBack }: LyrixProjectPageProps) {
             <div data-lyrix-stage className="max-w-4xl mx-auto bg-[#141417] border border-white/10 rounded-xl overflow-hidden shadow-2xl">
               <div className="aspect-video bg-[#08080A]">
                 <video
-                  src="/assets/lyrix/Demo.mp4"
-                  poster="/assets/lyrix/youtube-music.jpg"
+                  poster={`${import.meta.env.BASE_URL}assets/lyrix/youtube-music.jpg`}
                   controls
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   className="w-full h-full object-contain"
-                />
+                >
+                  <source
+                    src={`${import.meta.env.BASE_URL}assets/lyrix/Demo.mp4`}
+                    type="video/mp4"
+                  />
+                  Your browser does not support HTML5 video playback.
+                </video>
               </div>
               <div className="px-4 py-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-sm font-medium text-white">
