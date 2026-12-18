@@ -1,4 +1,5 @@
 import { useEffect, useState, type MouseEvent } from 'react';
+import { motion } from 'motion/react';
 import { scrollToSectionId } from '../lib/smoothScroll';
 import type { NavItem } from '../types';
 
@@ -40,6 +41,7 @@ export default function Navigation() {
   const scrollToSection = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const targetId = href.substring(1);
+    setActiveSection(targetId);
     scrollToSectionId(targetId);
   };
 
@@ -52,7 +54,7 @@ export default function Navigation() {
       <nav
         id="navbar-links"
         aria-label="Main Navigation"
-        className="flex items-center bg-white/95 backdrop-blur-md px-1.5 sm:px-3 py-1.5 rounded-full border border-gray-200/80 shadow-sm text-xs sm:text-sm font-medium text-gray-600 gap-0.5 sm:gap-1 transition-shadow duration-200 hover:shadow-md max-w-full overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        className="relative flex items-center bg-white/95 backdrop-blur-md px-1.5 sm:px-3 py-1.5 rounded-full border border-gray-200/80 shadow-sm text-xs sm:text-sm font-medium text-gray-600 gap-0.5 sm:gap-1 transition-shadow duration-200 hover:shadow-md max-w-full overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = activeSection === item.href.substring(1);
@@ -61,13 +63,20 @@ export default function Navigation() {
               key={item.href}
               href={item.href}
               onClick={(e) => scrollToSection(e, item.href)}
-              className={`nav-link px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full transition-all duration-200 whitespace-nowrap ${
+              className={`nav-link relative px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full transition-colors duration-200 whitespace-nowrap ${
                 isActive
-                  ? 'bg-slate-100 text-gray-900 font-semibold shadow-xs scale-100'
-                  : 'text-gray-600 hover:text-black hover:bg-slate-100 hover:scale-105'
+                  ? 'text-white font-semibold'
+                  : 'text-gray-600 hover:text-gray-950'
               }`}
             >
-              {item.label}
+              {isActive && (
+                <motion.span
+                  layoutId="nav-active-pill"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-zinc-950 shadow-sm"
+                />
+              )}
+              <span className="relative z-10">{item.label}</span>
             </a>
           );
         })}

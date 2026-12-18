@@ -1,11 +1,105 @@
-import type { MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { scrollToSectionId } from '../lib/smoothScroll';
 
 interface HeroSectionProps {
   onConnectClick?: () => void;
+  introDone?: boolean;
 }
 
-export default function HeroSection({ onConnectClick }: HeroSectionProps) {
+const DECODE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+';
+
+function useTextDecode(
+  targetText: string,
+  trigger: boolean,
+  options?: { durationMs?: number; delayMs?: number; scrambleIntervalMs?: number },
+) {
+  const { durationMs = 900, delayMs = 0, scrambleIntervalMs = 42 } = options || {};
+  const [displayText, setDisplayText] = useState(targetText);
+  const rafRef = useRef<number | null>(null);
+  const timeoutRef = useRef<number | null>(null);
+
+  const runDecode = useCallback(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      setDisplayText(targetText);
+      return;
+    }
+
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
+
+    const startAnimation = () => {
+      const startTime = performance.now();
+      let lastScrambleTime = 0;
+      const length = targetText.length;
+
+      const step = (now: number) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / durationMs, 1);
+        const eased = 1 - Math.pow(1 - progress, 1.8);
+        const revealedCount = Math.floor(eased * length);
+
+        if (now - lastScrambleTime >= scrambleIntervalMs || progress >= 1) {
+          lastScrambleTime = now;
+          let next = '';
+          for (let i = 0; i < length; i++) {
+            const ch = targetText[i];
+            if (ch === ' ' || ch === ',' || ch === '.' || ch === "'") {
+              next += ch;
+            } else if (i < revealedCount) {
+              next += ch;
+            } else {
+              next += DECODE_CHARS[Math.floor(Math.random() * DECODE_CHARS.length)];
+            }
+          }
+          setDisplayText(next);
+        }
+
+        if (progress < 1) {
+          rafRef.current = requestAnimationFrame(step);
+        } else {
+          setDisplayText(targetText);
+        }
+      };
+
+      rafRef.current = requestAnimationFrame(step);
+    };
+
+    if (delayMs > 0) {
+      timeoutRef.current = window.setTimeout(startAnimation, delayMs);
+    } else {
+      startAnimation();
+    }
+  }, [targetText, durationMs, delayMs, scrambleIntervalMs]);
+
+  useEffect(() => {
+    if (!trigger) return;
+    runDecode();
+
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
+    };
+  }, [trigger, runDecode]);
+
+  return { displayText, replay: runDecode };
+}
+
+export default function HeroSection({ onConnectClick, introDone = true }: HeroSectionProps) {
+  const { displayText: greetingText } = useTextDecode("Hi, I'm", introDone, {
+    durationMs: 700,
+    delayMs: 80,
+    scrambleIntervalMs: 42,
+  });
+  const { displayText: nameText, replay: replayNameDecode } = useTextDecode(
+    'Ranusha.',
+    introDone,
+    { durationMs: 950, delayMs: 240, scrambleIntervalMs: 45 },
+  );
+
   const scrollToContact = (e: MouseEvent<HTMLAnchorElement>) => {
     if (onConnectClick) {
       e.preventDefault();
@@ -29,9 +123,12 @@ export default function HeroSection({ onConnectClick }: HeroSectionProps) {
         <div className="w-full lg:w-1/2 z-10 space-y-6 text-left">
           <div data-hero-reveal className="space-y-2">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-gray-950">
-              Hi, I'm <br />
-              <span className="relative inline-block mt-1 transition-transform duration-300 hover:scale-[1.02] cursor-default">
-                Ranusha.
+              <span>{greetingText}</span> <br />
+              <span
+                onMouseEnter={replayNameDecode}
+                className="relative inline-block mt-1 transition-transform duration-300 hover:scale-[1.02] cursor-default"
+              >
+                {nameText}
                 {/* Subtle artistic paint stroke line behind name */}
                 <span className="absolute bottom-2 left-0 w-full h-3 bg-purple-200/70 -z-10 rounded-full transform -rotate-1 transition-transform duration-300 hover:rotate-0 hover:scale-105"></span>
               </span>
@@ -54,7 +151,7 @@ export default function HeroSection({ onConnectClick }: HeroSectionProps) {
               onClick={scrollToContact}
               className="inline-flex items-center gap-2 bg-zinc-950 hover:bg-zinc-800 text-white font-medium px-6 py-3 rounded-full transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95 group"
             >
-              <span>Let's Connect</span>
+              <span>Let&apos;s Connect</span>
               <svg
                 className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"
                 fill="none"

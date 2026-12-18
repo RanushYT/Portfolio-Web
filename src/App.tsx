@@ -97,7 +97,10 @@ export default function App() {
 
         {/* Main Content Sections */}
         <main className="max-w-6xl mx-auto px-4 sm:px-8 space-y-6 pb-8 flex-1 w-full">
-          <HeroSection onConnectClick={() => setIsContactModalOpen(true)} />
+          <HeroSection
+            onConnectClick={() => setIsContactModalOpen(true)}
+            introDone={introDone}
+          />
           <RibbonSection />
           <AboutSection />
           <ProjectsSection
