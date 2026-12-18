@@ -1,16 +1,204 @@
+import { useEffect, useRef, useState } from 'react';
+
+const DECODE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+';
+
+function useScrollDecode(
+  targetText: string,
+  triggered: boolean,
+  options?: { durationMs?: number; delayMs?: number; scrambleIntervalMs?: number },
+) {
+  const { durationMs = 1800, delayMs = 0, scrambleIntervalMs = 55 } = options || {};
+  const [displayText, setDisplayText] = useState(targetText);
+  const hasPlayedRef = useRef(false);
+
+  useEffect(() => {
+    if (!triggered || hasPlayedRef.current) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      hasPlayedRef.current = true;
+      setDisplayText(targetText);
+      return;
+    }
+
+    let rafId: number | null = null;
+    let timeoutId: number | null = null;
+
+    const startDecode = () => {
+      hasPlayedRef.current = true;
+      const startTime = performance.now();
+      let lastScrambleTime = 0;
+      const length = targetText.length;
+
+      const step = (now: number) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / durationMs, 1);
+        // Ease out gently so the tail settles slowly and deliberately
+        const eased = 1 - Math.pow(1 - progress, 1.8);
+        const revealedCount = Math.floor(eased * length);
+
+        if (now - lastScrambleTime >= scrambleIntervalMs || progress >= 1) {
+          lastScrambleTime = now;
+          let next = '';
+          for (let i = 0; i < length; i++) {
+            const ch = targetText[i];
+            if (ch === ' ' || ch === ',' || ch === '.' || ch === "'" || ch === '-' || ch === '&') {
+              next += ch;
+            } else if (i < revealedCount) {
+              next += ch;
+            } else {
+              next += DECODE_CHARS[Math.floor(Math.random() * DECODE_CHARS.length)];
+            }
+          }
+          setDisplayText(next);
+        }
+
+        if (progress < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          setDisplayText(targetText);
+        }
+      };
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    if (delayMs > 0) {
+      timeoutId = window.setTimeout(startDecode, delayMs);
+    } else {
+      startDecode();
+    }
+
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
+    };
+  }, [triggered, targetText, durationMs, delayMs, scrambleIntervalMs]);
+
+  return displayText;
+}
+
+function renderDecodedWithHighlights(
+  decoded: string,
+  target: string,
+  highlights: Array<{ phrase: string; className: string }>,
+) {
+  const parts: Array<{ text: string; className?: string }> = [];
+  let cursor = 0;
+
+  for (const { phrase, className } of highlights) {
+    const idx = target.indexOf(phrase, cursor);
+    if (idx === -1) continue;
+    if (idx > cursor) {
+      parts.push({ text: decoded.slice(cursor, idx) });
+    }
+    parts.push({ text: decoded.slice(idx, idx + phrase.length), className });
+    cursor = idx + phrase.length;
+  }
+
+  if (cursor < target.length) {
+    parts.push({ text: decoded.slice(cursor) });
+  }
+
+  return parts.map((part, i) =>
+    part.className ? (
+      <strong key={i} className={part.className}>
+        {part.text}
+      </strong>
+    ) : (
+      <span key={i}>{part.text}</span>
+    ),
+  );
+}
+
+const BIO_PARAGRAPH_1 =
+  "I'm a Computer Engineering Student at the University of Peradeniya who designs and develops AI-driven solutions and automation workflows. I focus on engineering practical software and tools that solve high-impact problems and eliminate repetitive manual tasks.";
+
+const BIO_PARAGRAPH_2 =
+  'Alongside software engineering, I create digital media and educational tech content, cultivating a combined community of 150K+ across Facebook and YouTube.';
+
 export default function AboutSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const titleText = useScrollDecode('About Me', inView, {
+    durationMs: 1300,
+    delayMs: 100,
+    scrambleIntervalMs: 60,
+  });
+  const bio1Text = useScrollDecode(BIO_PARAGRAPH_1, inView, {
+    durationMs: 2600,
+    delayMs: 250,
+    scrambleIntervalMs: 55,
+  });
+  const bio2Text = useScrollDecode(BIO_PARAGRAPH_2, inView, {
+    durationMs: 2400,
+    delayMs: 650,
+    scrambleIntervalMs: 55,
+  });
+
+  const cell1Title = useScrollDecode('2nd Year Student', inView, {
+    durationMs: 1500,
+    delayMs: 350,
+    scrambleIntervalMs: 60,
+  });
+  const cell2Title = useScrollDecode('AI & Automation', inView, {
+    durationMs: 1500,
+    delayMs: 520,
+    scrambleIntervalMs: 60,
+  });
+  const cell3Title = useScrollDecode('Content Creator', inView, {
+    durationMs: 1500,
+    delayMs: 690,
+    scrambleIntervalMs: 60,
+  });
+  const cell4Title = useScrollDecode('Completed Projects', inView, {
+    durationMs: 1500,
+    delayMs: 860,
+    scrambleIntervalMs: 60,
+  });
+
   return (
     <section
+      ref={sectionRef}
       id="about"
-      className="relative z-20 w-screen left-1/2 -translate-x-1/2 min-h-screen flex items-center bg-black text-slate-200 border-y border-white/10 scroll-mt-0 overflow-hidden"
+      className="relative z-20 w-screen left-1/2 -translate-x-1/2 min-h-screen flex items-center bg-black text-slate-200 border-y border-white/5 scroll-mt-0 overflow-hidden"
     >
       {/* Main Content Container */}
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-24 pb-16 sm:py-24">
         {/* Section Title with Subtle Minimal Highlight */}
-        <div className="mb-10 lg:mb-12">
+        <div
+          className={`mb-10 lg:mb-12 transition-all duration-1000 ease-out ${
+            inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
+        >
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white inline-block relative">
             <span className="relative z-10 inline-block">
-              About Me
+              {titleText}
               <span
                 aria-hidden="true"
                 className="absolute -left-1 bottom-0.5 w-[104%] h-2.5 rounded-sm -z-10 -rotate-[0.8deg] bg-white/20"
@@ -22,31 +210,35 @@ export default function AboutSection() {
         {/* 3-Column Desktop Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Column 1: Left Bio Content (5 cols) */}
-          <article className="lg:col-span-5 flex flex-col justify-between space-y-6 lg:pr-2">
+          <article
+            className={`lg:col-span-5 flex flex-col justify-between space-y-6 lg:pr-2 transition-all duration-1000 delay-150 ease-out ${
+              inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+            }`}
+          >
             <div className="space-y-5 text-base sm:text-lg leading-relaxed text-zinc-300 font-normal">
               <p>
-                I'm a{' '}
-                <strong className="text-white font-semibold tracking-wide">
-                  Computer Engineering Student
-                </strong>{' '}
-                at the{' '}
-                <strong className="text-zinc-100 font-medium">
-                  University of Peradeniya
-                </strong>{' '}
-                who designs and develops{' '}
-                <strong className="text-white font-semibold">
-                  AI-driven solutions and automation workflows
-                </strong>
-                . I focus on engineering practical software and tools that solve high-impact
-                problems and eliminate repetitive manual tasks.
+                {renderDecodedWithHighlights(bio1Text, BIO_PARAGRAPH_1, [
+                  {
+                    phrase: 'Computer Engineering Student',
+                    className: 'text-white font-semibold tracking-wide',
+                  },
+                  {
+                    phrase: 'University of Peradeniya',
+                    className: 'text-zinc-100 font-medium',
+                  },
+                  {
+                    phrase: 'AI-driven solutions and automation workflows',
+                    className: 'text-white font-semibold',
+                  },
+                ])}
               </p>
               <p>
-                Alongside software engineering, I create digital media and educational tech
-                content, cultivating a combined community of{' '}
-                <strong className="text-white font-semibold">
-                  150K+ across Facebook and YouTube
-                </strong>
-                .
+                {renderDecodedWithHighlights(bio2Text, BIO_PARAGRAPH_2, [
+                  {
+                    phrase: '150K+ across Facebook and YouTube',
+                    className: 'text-white font-semibold',
+                  },
+                ])}
               </p>
             </div>
 
@@ -62,7 +254,11 @@ export default function AboutSection() {
           </article>
 
           {/* Column 2: 2x2 Sharp Editorial Matrix (4 cols) */}
-          <div className="lg:col-span-4 relative">
+          <div
+            className={`lg:col-span-4 relative transition-all duration-1000 delay-300 ease-out ${
+              inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            }`}
+          >
             <div className="grid grid-cols-2 border border-white/15 bg-black">
               {/* Cell 01: 2nd Year Student */}
               <div className="relative z-0 hover:z-20 p-3.5 sm:p-5 bg-black border-b border-r border-white/15 hover:bg-zinc-950 hover:ring-1 hover:ring-white/65 hover:scale-[1.06] hover:shadow-[0_14px_34px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out flex flex-col justify-between min-h-[108px] sm:min-h-[144px] cursor-default">
@@ -75,7 +271,7 @@ export default function AboutSection() {
                 </div>
                 <div>
                   <h3 className="text-xs sm:text-[15px] font-semibold text-white tracking-tight">
-                    2nd Year Student
+                    {cell1Title}
                   </h3>
                   <p className="text-[11px] sm:text-xs text-zinc-400 mt-1 leading-snug">
                     University of Peradeniya • Comp Eng
@@ -93,7 +289,7 @@ export default function AboutSection() {
                 </div>
                 <div>
                   <h3 className="text-xs sm:text-[15px] font-semibold text-white tracking-tight">
-                    AI &amp; Automation
+                    {cell2Title}
                   </h3>
                   <p className="text-[11px] sm:text-xs text-zinc-400 mt-1 leading-snug">
                     LLMs &amp; intelligent workflow agents
@@ -111,7 +307,7 @@ export default function AboutSection() {
                 </div>
                 <div>
                   <h3 className="text-xs sm:text-[15px] font-semibold text-white tracking-tight">
-                    Content Creator
+                    {cell3Title}
                   </h3>
                   <p className="text-[11px] sm:text-xs text-zinc-400 mt-1 leading-snug">
                     225K+ Facebook • 10K+ YouTube
@@ -129,7 +325,7 @@ export default function AboutSection() {
                 </div>
                 <div>
                   <h3 className="text-xs sm:text-[15px] font-semibold text-white tracking-tight">
-                    Completed Projects
+                    {cell4Title}
                   </h3>
                   <p className="text-[11px] sm:text-xs text-zinc-400 mt-1 leading-snug">
                     5+ Projects • AI, Robotics &amp; Desktop
@@ -139,30 +335,34 @@ export default function AboutSection() {
             </div>
           </div>
 
-            {/* Column 3: Right Quote with Wavy Underline (3 cols) */}
-            <aside className="lg:col-span-3 flex flex-col justify-center items-start lg:pl-4 pt-4 lg:pt-12 doodle-wobble cursor-default">
-              <blockquote className="relative">
-                <p className="font-handwriting text-3xl sm:text-4xl text-zinc-100 font-semibold leading-tight tracking-wide drop-shadow-md">
-                  “Curious Minds
-                  <br />
-                  Build Brighter
-                  <br />
-                  Futures”
-                </p>
-                <div aria-hidden="true" className="mt-3 text-zinc-500">
-                  <svg className="w-24 h-4 overflow-visible stroke-zinc-500" fill="none" viewBox="0 0 100 12">
-                    <path
-                      d="M2 7C22 1.5 42 12.5 62 7C72 4 88 4 98 7"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeWidth="2"
-                    />
-                  </svg>
-                </div>
-              </blockquote>
-            </aside>
-          </div>
+          {/* Column 3: Right Quote with Wavy Underline (3 cols) */}
+          <aside
+            className={`lg:col-span-3 flex flex-col justify-center items-start lg:pl-4 pt-4 lg:pt-12 doodle-wobble cursor-default transition-all duration-1000 delay-500 ease-out ${
+              inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+            }`}
+          >
+            <blockquote className="relative">
+              <p className="font-handwriting text-3xl sm:text-4xl text-zinc-100 font-semibold leading-tight tracking-wide drop-shadow-md">
+                “Curious Minds
+                <br />
+                Build Brighter
+                <br />
+                Futures”
+              </p>
+              <div aria-hidden="true" className="mt-3 text-zinc-500">
+                <svg className="w-24 h-4 overflow-visible stroke-zinc-500" fill="none" viewBox="0 0 100 12">
+                  <path
+                    d="M2 7C22 1.5 42 12.5 62 7C72 4 88 4 98 7"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeWidth="2"
+                  />
+                </svg>
+              </div>
+            </blockquote>
+          </aside>
         </div>
+      </div>
     </section>
   );
 }
