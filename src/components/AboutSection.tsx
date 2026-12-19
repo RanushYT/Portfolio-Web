@@ -256,11 +256,11 @@ export default function AboutSection() {
           <aside className="lg:col-span-3 flex flex-col justify-center items-start lg:pl-4 pt-4 lg:pt-12 doodle-wobble cursor-default">
             <blockquote className="relative">
               <p className="font-handwriting text-3xl sm:text-4xl text-zinc-100 font-semibold leading-tight tracking-wide drop-shadow-md">
-                “Curious Minds
+                "Curious Minds
                 <br />
                 Build Brighter
                 <br />
-                Futures”
+                Futures"
               </p>
               <div aria-hidden="true" className="mt-3 text-zinc-500">
                 <svg className="w-24 h-4 overflow-visible stroke-zinc-500" fill="none" viewBox="0 0 100 12">
