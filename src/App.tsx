@@ -12,6 +12,13 @@ import ProjectModal from './components/ProjectModal';
 import ContactModal from './components/ContactModal';
 import PageIntro from './components/PageIntro';
 import LyrixProjectPage from './components/LyrixProjectPage';
+import AdminPage from './components/AdminPage';
+import {
+  loadProjects,
+  resetProjects,
+  saveProjects,
+  type ShowcaseProject,
+} from './data/projects';
 import { usePortfolioMotion } from './hooks/usePortfolioMotion';
 import type { ProjectItem } from './types';
 
@@ -19,15 +26,21 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [introDone, setIntroDone] = useState(false);
-  const [currentPage, setCurrentPage] = useState<'home' | 'lyrix'>(() =>
-    window.location.hash === '#/lyrix' ? 'lyrix' : 'home',
-  );
+  const [projects, setProjects] = useState<ShowcaseProject[]>(() => loadProjects());
+  const [currentPage, setCurrentPage] = useState<'home' | 'lyrix' | 'admin'>(() => {
+    if (window.location.hash === '#/lyrix') return 'lyrix';
+    if (window.location.hash === '#/admin') return 'admin';
+    return 'home';
+  });
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleHashChange = () => {
       if (window.location.hash === '#/lyrix') {
         setCurrentPage('lyrix');
+        window.scrollTo(0, 0);
+      } else if (window.location.hash === '#/admin') {
+        setCurrentPage('admin');
         window.scrollTo(0, 0);
       } else {
         setCurrentPage('home');
@@ -41,6 +54,21 @@ export default function App() {
     window.location.hash = '#/lyrix';
     setCurrentPage('lyrix');
     window.scrollTo(0, 0);
+  }, []);
+
+  const handleOpenAdminPage = useCallback(() => {
+    window.location.hash = '#/admin';
+    setCurrentPage('admin');
+    window.scrollTo(0, 0);
+  }, []);
+
+  const handleSaveProjects = useCallback((next: ShowcaseProject[]) => {
+    setProjects(next);
+    saveProjects(next);
+  }, []);
+
+  const handleResetProjects = useCallback(() => {
+    setProjects(resetProjects());
   }, []);
 
   const handleBackToPortfolio = useCallback(() => {
@@ -64,6 +92,22 @@ export default function App() {
         className="relative min-h-screen font-sans text-gray-800 antialiased selection:bg-yellow-200 selection:text-black"
       >
         <LyrixProjectPage onBack={handleBackToPortfolio} />
+      </div>
+    );
+  }
+
+  if (currentPage === 'admin') {
+    return (
+      <div
+        ref={rootRef}
+        className="relative min-h-screen font-sans text-gray-800 antialiased selection:bg-yellow-200 selection:text-black"
+      >
+        <AdminPage
+          projects={projects}
+          onSaveProjects={handleSaveProjects}
+          onResetProjects={handleResetProjects}
+          onBack={handleBackToPortfolio}
+        />
       </div>
     );
   }
@@ -104,6 +148,7 @@ export default function App() {
           <RibbonSection />
           <AboutSection />
           <ProjectsSection
+            projects={projects}
             onOpenProjectModal={(project) => setSelectedProject(project)}
             onOpenLyrixPage={handleOpenLyrixPage}
           />
@@ -112,7 +157,7 @@ export default function App() {
         </main>
 
         {/* Footer */}
-        <Footer />
+        <Footer onOpenAdmin={handleOpenAdminPage} />
       </div>
 
       {/* Modals */}

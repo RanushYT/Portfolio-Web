@@ -2,131 +2,18 @@ import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import type { ProjectItem } from '../types';
+import {
+  FILTER_TABS,
+  type FilterCategory,
+  type ShowcaseProject,
+} from '../data/projects';
 import SocialProofModal from './SocialProofModal';
 
 interface ProjectsSectionProps {
+  projects: ShowcaseProject[];
   onOpenProjectModal: (project: ProjectItem) => void;
   onOpenLyrixPage: () => void;
 }
-
-type FilterCategory = 'All' | 'Desktop & Apps' | 'AI & Bots' | 'Robotics & IoT' | 'Content & Growth';
-
-const FILTER_TABS: FilterCategory[] = [
-  'All',
-  'Desktop & Apps',
-  'AI & Bots',
-  'Robotics & IoT',
-  'Content & Growth',
-];
-
-const LINE_FOLLOWER_PROJECT: ProjectItem = {
-  id: 'line-follower',
-  category: 'university',
-  title: 'Line Following Robot',
-  description:
-    'Designed and engineered an autonomous line follower robot built collaboratively with a 5-member engineering team, featuring precise sensor calibration and motor control logic.',
-  tags: ['Robotics', 'Arduino / C++', 'Sensors', 'Team Project'],
-  metaInfo: {
-    team: 'Team of 5',
-    focus: 'Autonomous Systems',
-  },
-  imageUrl:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuAiMWxzstpOCd-uGM9koB6PgCK57UKqQ04NFZj7HR6M8LvMyYmXtii9NA4mfFDKv8FZjJsiPBrvGa5b1F8jIS9n2nxa1nIM1PYR4nzeRyYooKdMl_txryJ8n3u7dvYPjkvbPSydY82wcSpaUjcuSapoS0ZNPtKgRx3-Dl3p0El9P624vztM_O-k3rilL1oO_dYt5xXYeJT_ZNXImd8IAOefla8KwshiaK966SSAwfPurmrAq26v18ZLfE_o3CGVajFdmT0Er5_ZzW2hUA',
-  doodleCaption: 'Small Robots\nBig Possibilities ~',
-  linkText: 'View Project Details',
-  linkUrl: 'https://github.com/RanushYT/THE-LINE-FOLLOWING-CAR',
-  details: {
-    fullDescription:
-      'The autonomous Line Following Robot was engineered at the University of Peradeniya as a team hardware-software initiative. It integrates custom IR sensor arrays with tuned PID control algorithms for rapid, high-speed line tracking across varying surface conditions.',
-    keyFeatures: [
-      'Multi-channel analog IR reflective sensor calibration',
-      'Dual H-Bridge motor driver synchronization with PWM curve shaping',
-      'PID tracking algorithm preventing overshoot at 90-degree junctions',
-      'Fail-safe track re-acquisition routine',
-    ],
-    technologies: ['C++', 'Arduino Uno / Nano', 'TCRT5000 IR Sensors', 'L298N Motor Driver'],
-    role: 'Sensor calibration algorithms, PID controller tuning, and chassis assembly',
-    impact: 'Achieved sub-15ms loop reaction time with high track stability',
-  },
-};
-
-interface ShowcaseCard {
-  id: string;
-  title: string;
-  badge: string;
-  filterCategory: Exclude<FilterCategory, 'All'>;
-  description: string;
-  techStack: string[];
-  imageUrl?: string;
-  images?: string[];
-  visualType?: 'image' | 'leakage' | 'social';
-  actionType: 'lyrix' | 'external' | 'modal-line' | 'social-proof';
-  externalUrl?: string;
-}
-
-const SHOWCASE_CARDS: ShowcaseCard[] = [
-  {
-    id: 'lyrix',
-    title: 'LYRIX — Music Player & Lyrics Studio',
-    badge: 'DESKTOP APP',
-    filterCategory: 'Desktop & Apps',
-    description:
-      'A modern Windows desktop music experience that brings YouTube & YouTube Music playback together with real-time word-synced lyrics, floating overlays, and 4 full-screen modes.',
-    techStack: ['Electron', 'React', 'TypeScript', 'WebSocket'],
-    imageUrl: '/assets/lyrix/youtube-music.jpg',
-    images: [
-      '/assets/lyrix/youtube-music.jpg',
-      '/assets/lyrix/karaoke-dark.jpg',
-      '/assets/lyrix/karaoke-light.jpg',
-      '/assets/lyrix/fullscreen-standard.jpg',
-      '/assets/lyrix/fullscreen-kinetic-pop.jpg',
-      '/assets/lyrix/fullscreen-focus-word.jpg',
-      '/assets/lyrix/fullscreen-kinetic-poster.jpg',
-    ],
-    visualType: 'image',
-    actionType: 'lyrix',
-  },
-  {
-    id: 'leakage-ai',
-    title: 'Leakage AI — Smart Expense Tracker',
-    badge: 'AI | BOTS',
-    filterCategory: 'AI & Bots',
-    description:
-      'An intuitive conversational AI platform that tracks and categorizes expenses via WhatsApp or Telegram, monitors budget leaks, and powers interactive spending challenges.',
-    techStack: ['AI / LLM', 'WhatsApp & Telegram', 'Python / Node.js'],
-    imageUrl: '/assets/leakage/dashboard.png',
-    images: [
-      '/assets/leakage/dashboard.png',
-      '/assets/leakage/roast-my-wallet.png',
-    ],
-    visualType: 'image',
-    actionType: 'external',
-    externalUrl: 'https://github.com/RanushYT/leakage-tracker',
-  },
-  {
-    id: 'line-follower',
-    title: 'Line Following Robot',
-    badge: 'ROBOTICS',
-    filterCategory: 'Robotics & IoT',
-    description:
-      'Autonomous line follower robot built with a 5-member engineering team, featuring multi-channel IR sensor calibration and tuned PID motor control logic.',
-    techStack: ['C++', 'Arduino', 'TCRT5000 IR', 'PID Control'],
-    imageUrl: LINE_FOLLOWER_PROJECT.imageUrl,
-    visualType: 'image',
-    actionType: 'modal-line',
-  },
-  {
-    id: 'viral-content',
-    title: 'Viral Facebook Community & Content',
-    badge: 'SOCIAL MEDIA',
-    filterCategory: 'Content & Growth',
-    description:
-      'Scaled a Facebook entertainment page from zero to 225,000+ followers and 61.6M+ organic views in 28 days with 2 short-form Reels per day.',
-    techStack: ['61.6M+ Views', '225K+ Followers', 'Reels Strategy'],
-    visualType: 'social',
-    actionType: 'social-proof',
-  },
-];
 
 function CardImageSlideshow({
   images,
@@ -185,6 +72,7 @@ function CardImageSlideshow({
 }
 
 export default function ProjectsSection({
+  projects,
   onOpenProjectModal,
   onOpenLyrixPage,
 }: ProjectsSectionProps) {
@@ -215,8 +103,8 @@ export default function ProjectsSection({
 
   const filteredCards =
     activeFilter === 'All'
-      ? SHOWCASE_CARDS
-      : SHOWCASE_CARDS.filter((card) => card.filterCategory === activeFilter);
+      ? projects
+      : projects.filter((card) => card.filterCategory === activeFilter);
 
   const maxStart = Math.max(0, filteredCards.length - visibleCount);
   const clampedStart = Math.min(startIndex, maxStart);
@@ -234,13 +122,25 @@ export default function ProjectsSection({
     setStartIndex((prev) => Math.min(maxStart, prev + 1));
   };
 
-  const handleCardClick = (card: ShowcaseCard) => {
+  const handleCardClick = (card: ShowcaseProject) => {
     if (card.actionType === 'lyrix') {
       onOpenLyrixPage();
     } else if (card.actionType === 'external' && card.externalUrl) {
       window.open(card.externalUrl, '_blank', 'noopener,noreferrer');
-    } else if (card.actionType === 'modal-line') {
-      onOpenProjectModal(LINE_FOLLOWER_PROJECT);
+    } else if (card.actionType === 'modal') {
+      onOpenProjectModal(
+        card.modalProject || {
+          id: card.id,
+          category: 'university',
+          title: card.title,
+          subtitle: card.badge,
+          description: card.description,
+          tags: card.techStack,
+          imageUrl: card.imageUrl,
+          linkText: 'View Project',
+          linkUrl: card.externalUrl,
+        },
+      );
     } else if (card.actionType === 'social-proof') {
       setIsSocialProofOpen(true);
     }
@@ -318,27 +218,7 @@ export default function ProjectsSection({
                 >
               {/* Top Media Preview */}
               <div className="relative aspect-[16/10] bg-gray-100 overflow-hidden border-b border-gray-100">
-                {card.visualType === 'image' && (card.images?.length || card.imageUrl) ? (
-                  <CardImageSlideshow
-                    images={card.images && card.images.length > 0 ? card.images : [card.imageUrl!]}
-                    alt={card.title}
-                    isHovered={hoveredCardId === card.id}
-                  />
-                ) : card.visualType === 'leakage' ? (
-                  <div className="w-full h-full bg-gradient-to-br from-emerald-950 via-slate-900 to-zinc-950 p-4 flex flex-col justify-between text-white">
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold">
-                        WhatsApp &amp; Telegram Bot
-                      </span>
-                      <span className="text-emerald-400 font-mono">AI / LLM</span>
-                    </div>
-                    <div className="bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-3 space-y-1">
-                      <div className="text-[11px] text-emerald-200">✓ Receipt Auto-Logged</div>
-                      <div className="text-sm font-bold text-white">Lunch @ Starbucks • $6.50</div>
-                      <div className="text-[11px] text-zinc-300">Category: Food &amp; Dining</div>
-                    </div>
-                  </div>
-                ) : (
+                {card.visualType === 'social' ? (
                   <div className="w-full h-full bg-gradient-to-br from-pink-600 via-rose-600 to-fuchsia-700 p-4 flex flex-col justify-between text-white">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="px-2 py-0.5 rounded-full bg-white/20 text-white font-semibold">
@@ -355,6 +235,21 @@ export default function ProjectsSection({
                         <div className="text-lg font-extrabold leading-none">61.6M+</div>
                         <div className="text-[11px] text-pink-100 mt-1">Organic Views</div>
                       </div>
+                    </div>
+                  </div>
+                ) : card.images?.length || card.imageUrl ? (
+                  <CardImageSlideshow
+                    images={card.images && card.images.length > 0 ? card.images : [card.imageUrl!]}
+                    alt={card.title}
+                    isHovered={hoveredCardId === card.id}
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-950 p-5 flex flex-col justify-between text-white">
+                    <span className="px-2.5 py-1 rounded-full bg-white/10 text-zinc-200 text-[10px] font-mono uppercase tracking-wider w-fit">
+                      {card.badge}
+                    </span>
+                    <div className="text-base font-bold text-white line-clamp-2">
+                      {card.title}
                     </div>
                   </div>
                 )}
